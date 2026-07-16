@@ -3,6 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { whatsappLink } from "@/lib/config";
 import { rooms } from "@/lib/data";
+import { GA_EVENTS, trackEvent } from "@/lib/analytics";
 
 export default function InquiryForm() {
   const [form, setForm] = useState({
@@ -14,6 +15,13 @@ export default function InquiryForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // 0) Micro-conversion: the guest submitted the enquiry form. Fired once per
+    //    submit (trackEvent de-dupes); no PII is sent to GA4.
+    trackEvent(GA_EVENTS.CONTACT_FORM_SUBMIT, {
+      form: "inquiry-form",
+      room_type: form.room,
+      guests: form.guests,
+    });
     // 1) Save the lead + trigger AiSensy WhatsApp (guest thank-you + hotel alert).
     //    Fire-and-forget so the UX is instant; failures are handled server-side.
     fetch("/api/leads", {

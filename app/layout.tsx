@@ -22,6 +22,7 @@ import StickyMobileBar from "@/components/StickyMobileBar";
 import SocialBar from "@/components/SocialBar";
 import { LocalBusinessSchema, OrganizationSchema, WebsiteSchema } from "@/components/Schema";
 import Analytics from "@/components/Analytics";
+import BookingConversion from "@/components/BookingConversion";
 import MetaPixel from "@/components/MetaPixel";
 import PageViewTracker from "@/components/PageViewTracker";
 import { Suspense } from "react";
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to main content
         </a>
         <Analytics />
+        <BookingConversion />
         <MetaPixel />
         <Suspense fallback={null}>
           <PageViewTracker />
