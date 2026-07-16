@@ -14,7 +14,7 @@ import AvailableOn from "@/components/AvailableOn";
 import InstagramFollow from "@/components/InstagramFollow";
 import HeroVideo from "@/components/HeroVideo";
 import { HotelSchema } from "@/components/Schema";
-import { site, whatsappLink, VIDEO_READY } from "@/lib/config";
+import { site, whatsappLink, VIDEO_READY, bookingLink, BOOKING_TAGLINE } from "@/lib/config";
 import { rooms } from "@/lib/data";
 import { attractionsData } from "@/lib/attractions";
 
@@ -57,9 +57,15 @@ export default function Home() {
           <p className="mt-5 text-sand/95 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed [text-shadow:0_2px_14px_rgba(0,0,0,0.7)]">
             Clean Rooms • Family Friendly • Free Wi-Fi • 350 m from Railway Station
           </p>
+          {/* Primary action is the direct booking engine (check live availability),
+              with WhatsApp + Rooms as secondary paths. */}
           <div className="mt-9 flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"
+            <a href={bookingLink} target="_blank" rel="noopener noreferrer"
               className="btn-gold rounded-full px-8 py-4 text-[15px] font-semibold tracking-wide">
+              Book Now — Check Availability
+            </a>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"
+              className="btn-outline-lux rounded-full px-8 py-4 text-[15px] font-semibold tracking-wide">
               Book Direct on WhatsApp
             </a>
             <Link href="/rooms"
@@ -67,13 +73,16 @@ export default function Home() {
               View Rooms &amp; Rates
             </Link>
           </div>
-          <p className="mt-6 text-sm text-sand [text-shadow:0_2px_12px_rgba(0,0,0,0.7)]">
+          <p className="mt-5 text-sm text-sand [text-shadow:0_2px_12px_rgba(0,0,0,0.7)]">
+            Best price guaranteed when you book direct · {BOOKING_TAGLINE}
+          </p>
+          <p className="mt-3 text-sm text-sand [text-shadow:0_2px_12px_rgba(0,0,0,0.7)]">
             Trusted by Guests on Booking.com, MakeMyTrip, Agoda &amp; Expedia
           </p>
           <a href={site.social.google} target="_blank" rel="noopener noreferrer"
             className="mt-3 inline-flex items-center gap-2 rounded-full glass px-5 py-2 text-sand transition hover:bg-ink/50">
             <Star size={16} className="fill-gold text-gold" aria-hidden="true" />
-            <span className="text-sm font-medium">Read All {site.rating.count}+ Reviews on Google</span>
+            <span className="text-sm font-medium">{site.rating.value}★ from {site.rating.count}+ Google Reviews</span>
           </a>
         </Reveal>
       </section>
