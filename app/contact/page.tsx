@@ -43,7 +43,7 @@ export default function ContactPage() {
       <PageHero title="Contact & Booking" subtitle="We'd love to help plan your stay in the Blue City." image="/images/rooms/super-deluxe-room/super-deluxe-room-jodhpur-01.webp" />
 
       {/* Quick contact cards */}
-      <section className="py-14 bg-white">
+      <section data-analytics-location="contact_section" className="py-14 bg-white">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {quickCards.map((c, i) => (
@@ -66,7 +66,7 @@ export default function ContactPage() {
       </section>
 
       {/* Booking CTA + trust */}
-      <section className="bg-ink py-12">
+      <section data-analytics-location="contact_section" className="bg-ink py-12">
         <div className="mx-auto max-w-5xl px-6 text-center text-sand">
           <h2 className="font-serif text-2xl sm:text-3xl text-gold">Book Direct for the Best Rate</h2>
           <p className="mx-auto mt-2 max-w-xl text-sand/80">No booking fees, no OTA commission — just our best available rate, {BOOKING_TAGLINE.toLowerCase()} and instant confirmation.</p>

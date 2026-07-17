@@ -3,7 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { whatsappLink } from "@/lib/config";
 import { rooms } from "@/lib/data";
-import { GA_EVENTS, trackEvent } from "@/lib/analytics";
+import { GA_EVENTS, trackEvent, pageCtx } from "@/lib/analytics";
 
 export default function InquiryForm() {
   const [form, setForm] = useState({
@@ -15,13 +15,23 @@ export default function InquiryForm() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // 0) Micro-conversion: the guest submitted the enquiry form. Fired once per
-    //    submit (trackEvent de-dupes); no PII is sent to GA4.
+    // 0) Micro-conversion: the guest submitted the enquiry form (successful client
+    //    submit — the fields are valid; the browser blocks submit otherwise). Fired
+    //    once per submit (trackEvent de-dupes); no PII is sent to GA4/Meta.
+    const ctx = pageCtx();
     trackEvent(GA_EVENTS.CONTACT_FORM_SUBMIT, {
-      form: "inquiry-form",
+      form_name: "inquiry-form",
+      page_location: ctx.page_location,
       room_type: form.room,
       guests: form.guests,
     });
+    // GA4 recommended lead-gen event — a clean, Ads-importable conversion.
+    trackEvent(GA_EVENTS.GENERATE_LEAD, {
+      form_name: "inquiry-form",
+      page_location: ctx.page_location,
+    });
+    // Meta standard Lead event (runs independently of GA4).
+    window.fbq?.("track", "Lead", { content_name: "inquiry-form" });
     // 1) Save the lead + trigger AiSensy WhatsApp (guest thank-you + hotel alert).
     //    Fire-and-forget so the UX is instant; failures are handled server-side.
     fetch("/api/leads", {

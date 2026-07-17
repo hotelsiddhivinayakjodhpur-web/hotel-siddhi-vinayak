@@ -48,11 +48,17 @@ export default function BookingConversion() {
       if (!bookingId) return; // no real id ⇒ no macro conversion
 
       if (type === GA_EVENTS.BOOKING_COMPLETED && oncePerBooking(bookingId, "completed")) {
+        const revenue = amount !== undefined ? { value: amount, currency } : {};
         trackEvent(GA_EVENTS.BOOKING_COMPLETED, {
           source: "stayflexi",
           transaction_id: bookingId,
-          ...(amount !== undefined ? { value: amount, currency } : {}),
+          booking_id: bookingId,
+          ...revenue,
         });
+        // GA4 standard ecommerce purchase — the event Google Ads imports for revenue.
+        if (oncePerBooking(bookingId, "purchase")) {
+          trackEvent(GA_EVENTS.PURCHASE, { source: "stayflexi", transaction_id: bookingId, booking_id: bookingId, ...revenue });
+        }
         if (amount !== undefined && oncePerBooking(bookingId, "revenue")) {
           trackEvent(GA_EVENTS.REVENUE_RECEIVED, { source: "stayflexi", transaction_id: bookingId, value: amount, currency });
         }
@@ -72,11 +78,21 @@ export default function BookingConversion() {
       const currency = p.get("currency") || "INR";
 
       if (status === "success" && bookingId && oncePerBooking(bookingId, "completed")) {
+        const revenue = amount !== undefined ? { value: amount, currency } : {};
         trackEvent(GA_EVENTS.BOOKING_COMPLETED, {
           source: "stayflexi_return_url",
           transaction_id: bookingId,
-          ...(amount !== undefined ? { value: amount, currency } : {}),
+          booking_id: bookingId,
+          ...revenue,
         });
+        if (oncePerBooking(bookingId, "purchase")) {
+          trackEvent(GA_EVENTS.PURCHASE, {
+            source: "stayflexi_return_url",
+            transaction_id: bookingId,
+            booking_id: bookingId,
+            ...revenue,
+          });
+        }
         if (amount !== undefined && oncePerBooking(bookingId, "revenue")) {
           trackEvent(GA_EVENTS.REVENUE_RECEIVED, {
             source: "stayflexi_return_url",

@@ -1,7 +1,7 @@
 "use client";
 import Script from "next/script";
 import { useEffect } from "react";
-import { GA_EVENTS, trackEvent } from "@/lib/analytics";
+import { GA_EVENTS, trackEvent, pageCtx, domLocation } from "@/lib/analytics";
 
 // GA4 — Google Analytics 4 via gtag.js. Loaded after the page is interactive
 // (strategy="afterInteractive") so it never blocks first paint / LCP.
@@ -21,21 +21,29 @@ export default function Analytics() {
       const text = (a.textContent || "").trim().toLowerCase().slice(0, 60);
 
       if (/stayflexi\.com/i.test(href)) {
-        // Guest opened the Stayflexi booking engine. `booking_started` is NOT
-        // fired here — that only comes from a real Stayflexi signal.
-        trackEvent(GA_EVENTS.BOOKING_WIDGET_OPEN, { cta: "book_now", link_url: href, link_text: text });
+        // Guest pressed Book Now → the Stayflexi engine opens in a new tab.
+        const booking_source = domLocation(a);
+        const ctx = pageCtx();
+        // (1) Widget-open intent — the standard, Ads-importable name…
+        trackEvent(GA_EVENTS.BOOKING_WIDGET_OPEN, { booking_source, link_url: href, ...ctx });
+        // (2) …plus the legacy `book_now` alias so any Key Event / Ads conversion
+        //     still bound to the old name keeps counting during migration.
+        trackEvent(GA_EVENTS.BOOK_NOW_LEGACY, { booking_source, link_url: href, ...ctx });
+        // (3) Engine launched — the only client-observable "booking_started" for a
+        //     direct-link engine is this click (the new tab we cannot instrument).
+        trackEvent(GA_EVENTS.BOOKING_STARTED, { booking_source, link_url: href, ...ctx });
       } else if (/^tel:/i.test(href)) {
-        trackEvent(GA_EVENTS.PHONE_CLICK, { cta: "call_now", link_url: href });
+        trackEvent(GA_EVENTS.PHONE_CLICK, { phone_number: href.replace(/^tel:/i, ""), link_url: href, ...pageCtx() });
       } else if (/wa\.me|api\.whatsapp|whatsapp/i.test(href)) {
-        trackEvent(GA_EVENTS.WHATSAPP_CLICK, { cta: "whatsapp", link_url: href, link_text: text });
+        trackEvent(GA_EVENTS.WHATSAPP_CLICK, { button_location: domLocation(a), link_url: href, page_location: window.location.href });
       } else if (/^mailto:/i.test(href)) {
-        trackEvent(GA_EVENTS.EMAIL_CLICK, { cta: "email", link_url: href });
+        trackEvent(GA_EVENTS.EMAIL_CLICK, { link_url: href, ...pageCtx() });
       } else if (/\/maps\/dir|maps\.app\.goo\.gl/i.test(href)) {
         // Only the true "Get Directions" link — the Google *reviews* link (…?cid=)
         // is deliberately excluded so it is never mislabelled as directions.
-        trackEvent(GA_EVENTS.DIRECTIONS_CLICK, { cta: "directions", link_url: href });
+        trackEvent(GA_EVENTS.DIRECTIONS_CLICK, { link_url: href, ...pageCtx() });
       } else if (/^\/rooms\b/.test(href) && /view rooms/.test(text)) {
-        trackEvent(GA_EVENTS.VIEW_ROOMS, { cta: "view_rooms_and_rates", link_url: href });
+        trackEvent(GA_EVENTS.VIEW_ROOMS, { link_url: href, ...pageCtx() });
       }
     };
     document.addEventListener("click", onClick, true);
