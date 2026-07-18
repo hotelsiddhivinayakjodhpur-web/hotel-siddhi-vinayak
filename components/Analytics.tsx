@@ -7,6 +7,16 @@ import { GA_EVENTS, trackEvent, pageCtx, domLocation } from "@/lib/analytics";
 // (strategy="afterInteractive") so it never blocks first paint / LCP.
 const GA_ID = "G-FC631B8GVJ";
 
+// Google Ads native tag — a SECOND destination on the same gtag.js library.
+// gtag.js is loaded once (with GA_ID) and each product gets its own config call;
+// this is Google's documented multi-destination pattern, so there is no second
+// script download. Base tag only: it enables Ads page-load/remarketing signals
+// and enhanced-conversion readiness. NO conversion events are sent yet — those
+// require the per-action conversion labels from the Ads account.
+// Note: `gtag('config','AW-…')` does NOT emit a GA4 page_view, so GA4 page_view
+// counting is untouched (config sends the first, PageViewTracker the SPA ones).
+const ADS_ID = "AW-486020063";
+
 export default function Analytics() {
   // Delegated click tracking for the conversion CTAs. ONE capture-phase listener
   // covers every instance of these links site-wide (header, hero, footer, sticky
@@ -63,6 +73,7 @@ export default function Analytics() {
           window.gtag = gtag;
           gtag('js', new Date());
           gtag('config', '${GA_ID}');
+          gtag('config', '${ADS_ID}');
         `}
       </Script>
     </>
