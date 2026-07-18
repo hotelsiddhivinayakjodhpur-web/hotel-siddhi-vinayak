@@ -7,12 +7,12 @@ import { attractionsData } from "@/lib/attractions";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
   const staticRoutes = [
-    "", "/booking", "/rooms", "/restaurant", "/gallery", "/videos", "/about", "/contact", "/faq", "/blog", "/nearby-attractions", "/hotel-policies",
+    "", "/booking", "/booking-inquiry", "/rooms", "/restaurant", "/gallery", "/videos", "/about", "/contact", "/faq", "/blog", "/nearby-attractions", "/hotel-policies",
   ].map((path) => ({
     url: `${base}${path}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : path === "/booking" || path === "/rooms" ? 0.9 : 0.8,
+    priority: path === "" ? 1 : path === "/booking" || path === "/rooms" || path === "/booking-inquiry" ? 0.9 : 0.8,
   }));
 
   const roomRoutes = rooms.map((r) => ({
