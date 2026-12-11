@@ -130,3 +130,8 @@ export const popularSearches = [
   { label: "Hotel near MG Hospital Jodhpur", href: "/hotel-near-mg-hospital-jodhpur" },
   { label: "Hotel near Mehrangarh Fort", href: "/hotel-near-mehrangarh-fort-jodhpur" },
 ];
+
+// Direct-booking promo code (Deepak, 11 Dec 2026). The same code MUST exist in
+// the Stayflexi booking engine (Promotions / promo codes) before this goes live.
+export const DIRECT_OFFER = { code: "VINAYAK10", percent: 10 } as const;
+export const DIRECT_OFFER_TEXT = `${DIRECT_OFFER.percent}% off when you book direct with code ${DIRECT_OFFER.code}`;
