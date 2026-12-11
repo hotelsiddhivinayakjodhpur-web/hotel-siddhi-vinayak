@@ -186,6 +186,20 @@ export function FaqSchema() {
   return <JsonLd data={data} />;
 }
 
+// Page-specific FAQ (landing pages). Questions must also be visible on the page.
+export function FaqListSchema({ items }: { items: { q: string; a: string }[] }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+  return <JsonLd data={data} />;
+}
+
 // Brand entity — feeds the Knowledge Panel and links logo + social profiles.
 export function OrganizationSchema() {
   const data = {

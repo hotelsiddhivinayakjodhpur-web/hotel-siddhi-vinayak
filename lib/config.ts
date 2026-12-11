@@ -122,7 +122,7 @@ export const VIDEO_READY = false;
 
 // SEO landing pages (built in a separate PR). The footer "Popular searches"
 // column only renders once these routes exist — flip to true when they ship.
-export const LANDING_PAGES_LIVE = false;
+export const LANDING_PAGES_LIVE = true;
 export const popularSearches = [
   { label: "Hotel near Jodhpur Railway Station", href: "/hotel-near-jodhpur-railway-station" },
   { label: "Budget Hotel in Jodhpur", href: "/budget-hotel-in-jodhpur" },

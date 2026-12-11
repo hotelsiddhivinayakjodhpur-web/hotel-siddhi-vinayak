@@ -3,6 +3,7 @@ import { site } from "@/lib/config";
 import { rooms } from "@/lib/data";
 import { posts } from "@/lib/blog";
 import { attractionsData } from "@/lib/attractions";
+import { landings } from "@/lib/landing";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
@@ -36,5 +37,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...roomRoutes, ...blogRoutes, ...attractionRoutes];
+  // High-intent local landing pages (added 11 Dec 2026).
+  const landingRoutes = landings.map((l) => ({
+    url: `${base}/${l.slug}`,
+    lastModified: new Date("2026-12-11"),
+    changeFrequency: "monthly" as const,
+    priority: 0.9,
+  }));
+
+  return [...staticRoutes, ...landingRoutes, ...roomRoutes, ...blogRoutes, ...attractionRoutes];
 }
