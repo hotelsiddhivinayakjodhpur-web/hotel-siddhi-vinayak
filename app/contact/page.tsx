@@ -40,7 +40,7 @@ export default function ContactPage() {
   return (
     <>
       <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]} />
-      <PageHero title="Contact & Booking" subtitle="We'd love to help plan your stay in the Blue City." image="/images/rooms/super-deluxe-room/super-deluxe-room-jodhpur-01.webp" />
+      <PageHero title="Contact & Booking" subtitle="We'd love to help plan your stay in the Blue City." image="/images/v2/property/reception-front.webp" />
 
       {/* Quick contact cards */}
       <section data-analytics-location="contact_section" className="py-14 bg-white">
@@ -72,7 +72,7 @@ export default function ContactPage() {
           <p className="mx-auto mt-2 max-w-xl text-sand/80">No booking fees, no OTA commission — just our best available rate, {BOOKING_TAGLINE.toLowerCase()} and instant confirmation.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <a href={bookingLink} target="_blank" rel="noopener noreferrer" className="btn-gold flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold"><CalendarCheck size={19} /> Check Availability &amp; Book</a>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 font-semibold text-white transition hover:opacity-90"><MessageCircle size={19} /> Book on WhatsApp</a>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full bg-[#1f9e55] px-7 py-3.5 font-semibold text-white transition hover:opacity-90"><MessageCircle size={19} /> Book on WhatsApp</a>
             <a href={callLink} className="flex items-center gap-2 rounded-full border border-sand/30 px-7 py-3.5 font-semibold text-sand transition hover:bg-sand/10"><Phone size={18} /> Call to Book</a>
           </div>
           <p className="mt-3 text-xs text-sand/55">{BOOKING_SECURE}</p>

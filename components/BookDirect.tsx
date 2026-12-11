@@ -37,7 +37,7 @@ export default function BookDirect() {
             <CalendarCheck size={18} /> Check Availability &amp; Book
           </a>
           <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-8 py-3.5 font-medium text-white transition hover:opacity-90">
+            className="inline-flex items-center gap-2 rounded-full bg-[#1f9e55] px-8 py-3.5 font-medium text-white transition hover:opacity-90">
             <MessageCircle size={18} /> Book on WhatsApp
           </a>
           <a href={callLink}

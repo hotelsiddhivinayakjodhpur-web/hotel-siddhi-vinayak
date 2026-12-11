@@ -6,6 +6,7 @@ import { Check, Users, Maximize, BedDouble, Phone, MessageCircle, ArrowLeft, Cal
 import Reveal from "@/components/Reveal";
 import { rooms } from "@/lib/data";
 import { roomImages } from "@/lib/images";
+import { roomPhotos } from "@/lib/photos";
 import { site, whatsappLink, callLink, bookingLink, PHOTOS_READY } from "@/lib/config";
 
 export function generateStaticParams() {
@@ -29,7 +30,9 @@ export default async function RoomCategoryPage({ params }: { params: Promise<{ s
   const r = rooms.find((x) => x.slug === slug);
   if (!r) notFound();
 
-  const gallery = PHOTOS_READY && roomImages[r.slug]?.length
+  const gallery = roomPhotos[r.slug]?.length
+    ? roomPhotos[r.slug]
+    : PHOTOS_READY && roomImages[r.slug]?.length
     ? roomImages[r.slug]
     : [{ src: r.image, alt: `${r.name} at Hotel Siddhi Vinayak, Jodhpur`, width: 1400, height: 933 }];
 
@@ -69,34 +72,40 @@ export default async function RoomCategoryPage({ params }: { params: Promise<{ s
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(roomSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
 
-      <section className="pt-28 pb-20 bg-sand">
-        <div className="mx-auto max-w-6xl px-6">
+      <section className="pt-32 pb-24 bg-sand">
+        <div className="mx-auto max-w-7xl px-6">
           <Link href="/rooms" className="inline-flex items-center gap-1 text-gold-dark hover:gap-2 transition-all mb-6">
             <ArrowLeft size={16} /> All Rooms
           </Link>
 
-          {/* Gallery — full-frame coverage: masters are 3:2 centre-cropped so each
-              photo fills its card (no blank space), bed centred, consistent ratio. */}
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="group relative aspect-[3/2] rounded-2xl overflow-hidden gold-frame sm:col-span-2">
-              <Image src={gallery[0].src} alt={gallery[0].alt} fill priority className="object-cover img-zoom" sizes="(max-width:1024px) 100vw, 1024px" />
-            </div>
-            {gallery.slice(1).map((g, i) => (
-              <div key={i} className="group relative aspect-[3/2] rounded-xl overflow-hidden shadow-luxe">
-                <Image src={g.src} alt={g.alt} fill loading="lazy" className="object-cover img-zoom" sizes="(max-width:640px) 100vw, 50vw" />
+          {/* Gallery — editorial mosaic: hero shot + four supporting frames,
+              remaining photos in a row below. */}
+          <div className="grid auto-rows-[140px] grid-cols-2 gap-3 sm:auto-rows-[200px] lg:grid-cols-4">
+            {gallery.slice(0, 5).map((g, i) => (
+              <div key={g.src} className={`group relative overflow-hidden rounded-2xl bg-stone-200 ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
+                <Image src={g.src} alt={g.alt} fill priority={i === 0} loading={i === 0 ? undefined : "lazy"} className="object-cover img-zoom" sizes={i === 0 ? "(max-width:1024px) 100vw, 50vw" : "(max-width:1024px) 50vw, 25vw"} />
               </div>
             ))}
           </div>
+          {gallery.length > 5 && (
+            <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-5">
+              {gallery.slice(5).map((g) => (
+                <div key={g.src} className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-stone-200">
+                  <Image src={g.src} alt={g.alt} fill loading="lazy" className="object-cover img-zoom" sizes="20vw" />
+                </div>
+              ))}
+            </div>
+          )}
 
           {/* Details */}
           <div className="mt-10 grid gap-10 lg:grid-cols-3">
             <div className="lg:col-span-2">
               <div className="flex flex-wrap items-center gap-3">
-                <h1 className="font-serif text-4xl text-ink">{r.name}</h1>
+                <h1 className="font-serif text-4xl text-ink sm:text-5xl">{r.name}</h1>
                 <span className="rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-dark">{r.highlight}</span>
               </div>
               <p className="mt-3 text-ink">
-                <span className="font-serif text-3xl font-bold text-gold-dark">Live Rates &amp; Availability</span>
+                <span className="font-serif text-2xl text-gold-dark">Live rates &amp; availability</span>
                 <span className="mt-1 block text-sm text-ink/55">Rates update in real time from our booking engine — tap Book Now for today's rate.</span>
               </p>
               <p className="mt-4 text-ink/75 leading-relaxed text-lg">{r.description}</p>
@@ -115,7 +124,7 @@ export default async function RoomCategoryPage({ params }: { params: Promise<{ s
 
             {/* Booking card */}
             <Reveal className="lg:col-span-1">
-              <div className="sticky top-28 rounded-2xl bg-white p-6 shadow-lg">
+              <div className="sticky top-28 rounded-3xl bg-white p-7 shadow-luxe">
                 <p className="font-serif text-2xl text-ink">{r.name}</p>
                 <p className="mt-1 text-sm text-ink/60">{r.count} {r.count > 1 ? "rooms" : "room"} of this type</p>
                 <p className="mt-4 font-serif text-2xl text-gold-dark">Live Rates &amp; Availability</p>
@@ -125,10 +134,10 @@ export default async function RoomCategoryPage({ params }: { params: Promise<{ s
                   <CalendarCheck size={18} /> Check Availability &amp; Book
                 </a>
                 <p className="mt-2 text-center text-[11px] text-ink/45">Real-time rates &amp; availability · Secure booking powered by Stayflexi</p>
-                <a href={enquiry} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-medium text-white transition hover:opacity-90">
+                <a href={enquiry} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#1f9e55] px-6 py-3 font-medium text-white transition hover:bg-[#178a49]">
                   <MessageCircle size={18} /> Enquire on WhatsApp
                 </a>
-                <a href={callLink} className="btn-gold mt-3 flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold">
+                <a href={callLink} className="btn-ghost-dark mt-3 flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold">
                   <Phone size={17} /> Call Now
                 </a>
                 <Link href="/contact" className="mt-3 flex items-center justify-center gap-2 rounded-full border border-ink/15 px-6 py-3 font-medium text-ink transition hover:bg-sand">

@@ -24,7 +24,7 @@ export default function BookingPage() {
       <PageHero
         title="Book Your Stay"
         subtitle="Real-time availability and instant confirmation, direct from the hotel."
-        image="/images/rooms/super-deluxe-room/super-deluxe-room-jodhpur-01.webp"
+        image="/images/v2/super-deluxe-room/super-deluxe-01.webp"
       />
 
       {/* Primary booking engine CTA + real-time note */}
@@ -55,7 +55,7 @@ export default function BookingPage() {
           <div className="mt-10 border-t border-gold/15 pt-8">
             <p className="text-sm text-ink/60">Prefer to book with a person? We reply in minutes.</p>
             <div className="mt-4 flex flex-wrap justify-center gap-3">
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-medium text-white transition hover:opacity-90">
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#1f9e55] px-6 py-3 font-medium text-white transition hover:opacity-90">
                 <MessageCircle size={18} /> Book on WhatsApp
               </a>
               <a href={callLink} className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-6 py-3 font-medium text-ink transition hover:bg-white">

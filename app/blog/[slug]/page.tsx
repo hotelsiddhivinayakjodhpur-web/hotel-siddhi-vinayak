@@ -146,7 +146,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                 <h3 className="font-serif text-2xl text-gold">Planning a trip to Jodhpur?</h3>
                 <p className="mx-auto mt-2 max-w-xl text-sand/80">Stay in the heart of the Blue City — about 350 m from the railway station. Book direct for the best rate and we'll help plan your sightseeing.</p>
                 <div className="mt-5 flex flex-wrap justify-center gap-3">
-                  <a href={whatsappLink(waMsg)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 font-medium text-white transition hover:opacity-90"><MessageCircle size={17} /> WhatsApp Us</a>
+                  <a href={whatsappLink(waMsg)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full bg-[#1f9e55] px-5 py-3 font-medium text-white transition hover:opacity-90"><MessageCircle size={17} /> WhatsApp Us</a>
                   <Link href="/rooms" className="flex items-center gap-2 rounded-full bg-gold px-5 py-3 font-medium text-ink transition hover:bg-gold-light"><BedDouble size={17} /> Book a Room</Link>
                   <a href={callLink} className="flex items-center gap-2 rounded-full border border-sand/30 px-5 py-3 font-medium text-sand transition hover:bg-sand/10"><Phone size={16} /> Call Hotel</a>
                 </div>
@@ -228,7 +228,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                   <p className="font-serif text-lg text-gold">Stay in the Blue City</p>
                   <p className="mt-1 text-sm text-sand/80">Central, comfortable, and steps from the station.</p>
                   <div className="mt-4 space-y-2">
-                    <a href={whatsappLink(waMsg)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-sm font-medium text-white transition hover:opacity-90"><MessageCircle size={15} /> WhatsApp</a>
+                    <a href={whatsappLink(waMsg)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-[#1f9e55] px-4 py-2.5 text-sm font-medium text-white transition hover:opacity-90"><MessageCircle size={15} /> WhatsApp</a>
                     <Link href="/rooms" className="flex items-center justify-center gap-2 rounded-full bg-gold px-4 py-2.5 text-sm font-medium text-ink transition hover:bg-gold-light"><BedDouble size={15} /> Book a Room</Link>
                     <a href={callLink} className="flex items-center justify-center gap-2 rounded-full border border-sand/30 px-4 py-2.5 text-sm font-medium text-sand transition hover:bg-sand/10"><Phone size={14} /> Call Hotel</a>
                   </div>

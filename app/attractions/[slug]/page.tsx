@@ -119,7 +119,7 @@ export default async function AttractionPage({ params }: { params: Promise<{ slu
                 <p className="flex items-center gap-2 text-ink/80"><CalendarHeart size={17} className="text-gold-dark" /> Best time: {a.bestTime}</p>
                 {a.reelUrl && <a href={a.reelUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gold-dark hover:underline"><Instagram size={17} /> Watch our reel</a>}
                 <div className="border-t border-gold/15 pt-4 space-y-2">
-                  <a href={whatsappLink(waMsg)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 font-medium text-white transition hover:opacity-90"><MessageCircle size={17} /> WhatsApp Us</a>
+                  <a href={whatsappLink(waMsg)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-[#1f9e55] px-5 py-3 font-medium text-white transition hover:opacity-90"><MessageCircle size={17} /> WhatsApp Us</a>
                   <Link href="/rooms" className="flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 font-medium text-ink transition hover:bg-gold-dark hover:text-white"><BedDouble size={17} /> Book a Room</Link>
                   <a href={callLink} className="flex items-center justify-center gap-2 rounded-full border border-ink/15 px-5 py-3 font-medium text-ink transition hover:bg-sand"><Phone size={16} /> Call Now</a>
                 </div>

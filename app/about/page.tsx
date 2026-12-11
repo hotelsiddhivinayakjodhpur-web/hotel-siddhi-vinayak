@@ -57,7 +57,7 @@ export default function AboutPage() {
       <PageHero
         title="About Hotel Siddhi Vinayak"
         subtitle="Comfort, cleanliness and genuine hospitality in the heart of the Blue City."
-        image="/images/about/about-hero-premium-room.webp"
+        image="/images/v2/property/hotel-entrance.webp"
       />
 
       {/* Our Story */}
@@ -255,7 +255,7 @@ export default function AboutPage() {
                 </div>
                 <p className="mt-6 text-center text-sm text-ink/55">Booking direct with us always gets you the <strong>best available rate</strong> and personal help with your trip.</p>
                 <div className="mt-5 flex flex-wrap justify-center gap-3">
-                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 font-medium text-white transition hover:opacity-90"><MessageCircle size={17} /> WhatsApp</a>
+                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full bg-[#1f9e55] px-5 py-3 font-medium text-white transition hover:opacity-90"><MessageCircle size={17} /> WhatsApp</a>
                   <a href={callLink} className="flex items-center gap-2 rounded-full bg-gold px-5 py-3 font-medium text-ink transition hover:bg-gold-light"><Phone size={16} /> Call Hotel</a>
                 </div>
               </div>

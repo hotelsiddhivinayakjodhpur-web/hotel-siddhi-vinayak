@@ -29,7 +29,7 @@ export default function BookingInquiryPage() {
       <PageHero
         title="Booking Inquiry"
         subtitle="Planning your stay? Our Reservation Team will contact you shortly with the best quotation."
-        image="/images/rooms/super-deluxe-room/super-deluxe-room-jodhpur-01.webp"
+        image="/images/v2/hero/reception-lobby.webp"
       />
 
       {/* Assurances */}
@@ -80,7 +80,7 @@ export default function BookingInquiryPage() {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1f9e55] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
               >
                 <MessageCircle size={17} /> WhatsApp Us
               </a>

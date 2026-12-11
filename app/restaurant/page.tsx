@@ -5,7 +5,7 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
 import { BreadcrumbSchema } from "@/components/Schema";
-import { galleryByCategory } from "@/lib/images";
+import { v2 } from "@/lib/photos";
 import { whatsappLink, callLink } from "@/lib/config";
 import { pageMeta } from "@/lib/seo";
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMeta({
   path: "/restaurant",
 });
 
-const photos = galleryByCategory.Restaurant;
+const photos = [v2.terraceNight, v2.rooftopDining, v2.fortViewDay, v2.terraceDay, v2.heroNight, v2.menu];
 
 const features = [
   { icon: Utensils, title: "Vegetarian Cuisine", desc: "Freshly prepared Indian vegetarian meals." },
@@ -59,7 +59,7 @@ export default function RestaurantPage() {
             ))}
           </div>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <a href={whatsappLink("Hi! I'd like to ask about dining / meal options at Hotel Siddhi Vinayak.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-medium text-white transition hover:opacity-90">
+            <a href={whatsappLink("Hi! I'd like to ask about dining / meal options at Hotel Siddhi Vinayak.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#1f9e55] px-6 py-3 font-medium text-white transition hover:opacity-90">
               <MessageCircle size={18} /> Ask on WhatsApp
             </a>
             <a href={callLink} className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-medium text-ink transition hover:bg-gold-dark hover:text-white">

@@ -8,19 +8,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Luxury palette — Deep Espresso / Luxury Gold / Royal Bronze /
-        // Warm Champagne / Soft Ivory / Rich Gold (CTA hover).
+        // v2 "Modern Marwar" palette — indigo night (from the SV logo navy),
+        // warm sandstone ivory and a muted brass accent. Token names are kept
+        // from v1 so every page re-skins without per-page edits.
         gold: {
-          DEFAULT: "#C8A56A", // Luxury Gold (secondary)
-          light: "#E8D8B5",   // Warm Champagne (highlight)
-          dark: "#8B5E34",    // Royal Bronze (accent)
-          rich: "#D4AF37",    // Rich Gold (CTA hover)
+          DEFAULT: "#B4864B", // brass (accent)
+          light: "#EADCC4",   // pale sandstone
+          dark: "#8C5F2C",    // deep brass (text accent on light bg)
+          rich: "#C99A5B",    // hover
         },
-        bronze: "#8B5E34",
-        champagne: "#E8D8B5",
-        espresso: "#1F1611",
-        ink: "#1F1611",       // Deep Espresso (primary)
-        sand: "#F8F4EE",      // Soft Ivory (background)
+        bronze: "#8C5F2C",
+        champagne: "#EADCC4",
+        espresso: "#14112B",
+        ink: "#14112B",       // indigo-black (primary text / dark sections)
+        indigo: { DEFAULT: "#261668", deep: "#1B1250", soft: "#3A2C86" },
+        brand: { blue: "#007AC2", red: "#E42026" },
+        sand: "#F6F1E9",      // sandstone ivory (background)
+        stone: { 50: "#FBF8F3", 100: "#F3ECE1", 200: "#E6DCCB", 300: "#CDBFA8" },
       },
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "Cambria", "serif"],
@@ -30,14 +34,14 @@ export default {
         luxe: "0.35em",
       },
       boxShadow: {
-        luxe: "0 12px 40px -16px rgba(31,22,17,0.28)",
-        "luxe-lg": "0 28px 60px -22px rgba(31,22,17,0.42)",
-        gold: "0 10px 28px -10px rgba(200,165,106,0.55)",
-        "gold-hover": "0 16px 36px -10px rgba(212,175,55,0.62)",
+        luxe: "0 18px 50px -28px rgba(20,17,43,0.35)",
+        "luxe-lg": "0 30px 70px -30px rgba(20,17,43,0.45)",
+        gold: "0 10px 26px -14px rgba(20,17,43,0.45)",
+        "gold-hover": "0 16px 34px -14px rgba(20,17,43,0.55)",
       },
       backgroundImage: {
-        "gold-cta": "linear-gradient(135deg, #C8A56A 0%, #D4AF37 100%)",
-        "gold-sheen": "linear-gradient(120deg, #E8D8B5 0%, #C8A56A 45%, #8B5E34 100%)",
+        "gold-cta": "linear-gradient(135deg, #B4864B 0%, #C99A5B 100%)",
+        "gold-sheen": "linear-gradient(120deg, #EADCC4 0%, #D9C3A0 100%)",
       },
       keyframes: {
         shine: {

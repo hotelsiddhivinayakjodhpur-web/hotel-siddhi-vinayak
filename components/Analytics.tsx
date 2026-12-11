@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { GA_EVENTS, trackEvent, pageCtx, domLocation } from "@/lib/analytics";
 
 // GA4 — Google Analytics 4 via gtag.js. Loaded after the page is interactive
-// (strategy="afterInteractive") so it never blocks first paint / LCP.
+// (strategy="lazyOnload") so it never blocks first paint / LCP.
 const GA_ID = "G-FC631B8GVJ";
 
 // Google Ads native tag — a SECOND destination on the same gtag.js library.
@@ -64,9 +64,9 @@ export default function Analytics() {
     <>
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
-      <Script id="ga4-init" strategy="afterInteractive">
+      <Script id="ga4-init" strategy="lazyOnload">
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}

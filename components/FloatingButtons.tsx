@@ -1,33 +1,19 @@
-"use client";
-import { motion } from "framer-motion";
-import { Phone, MessageCircle } from "lucide-react";
-import { whatsappLink, callLink } from "@/lib/config";
+import { MessageCircle } from "lucide-react";
+import { whatsappLink } from "@/lib/config";
 
+// Desktop: one quiet WhatsApp button. (Call + Book live in the header; the v1
+// stack of floating buttons + social rail made the site feel cluttered.)
 export default function FloatingButtons() {
   return (
-    <div data-analytics-location="floating" className="fixed bottom-5 right-5 z-50 hidden flex-col gap-3 sm:flex">
-      <motion.a
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ delay: 0.4, type: "spring" }}
-        href={whatsappLink()}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Book on WhatsApp"
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:scale-110 transition"
-      >
-        <MessageCircle size={26} />
-      </motion.a>
-      <motion.a
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ delay: 0.55, type: "spring" }}
-        href={callLink}
-        aria-label="Call hotel"
-        className="btn-gold flex h-14 w-14 items-center justify-center rounded-full text-ink"
-      >
-        <Phone size={24} />
-      </motion.a>
-    </div>
+    <a
+      data-analytics-location="floating"
+      href={whatsappLink()}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with the hotel on WhatsApp"
+      className="fixed bottom-6 right-6 z-50 hidden items-center gap-2 rounded-full bg-[#1f9e55] py-3 pl-4 pr-5 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(0,0,0,0.5)] transition hover:bg-[#178a49] sm:flex"
+    >
+      <MessageCircle size={20} /> WhatsApp us
+    </a>
   );
 }

@@ -91,7 +91,7 @@ export default function HotelPoliciesPage() {
       <PageHero
         title="Hotel Policies"
         subtitle="Please review our guest policies for a smooth, comfortable stay."
-        image="/images/rooms/super-deluxe-room/super-deluxe-room-jodhpur-01.webp"
+        image="/images/v2/property/corridor.webp"
       />
 
       <section className="bg-sand py-16 sm:py-20">
@@ -129,7 +129,7 @@ export default function HotelPoliciesPage() {
             <h2 className="font-serif text-2xl text-gold">Questions about our policies?</h2>
             <p className="mx-auto mt-2 max-w-xl text-sand/80">Our front desk is happy to help before you book or arrive.</p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
-              <a href={whatsappLink("Hi! I have a question about the hotel policies at Hotel Siddhi Vinayak.")} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-medium text-white transition hover:opacity-90"><MessageCircle size={18} /> WhatsApp Us</a>
+              <a href={whatsappLink("Hi! I have a question about the hotel policies at Hotel Siddhi Vinayak.")} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full bg-[#1f9e55] px-6 py-3 font-medium text-white transition hover:opacity-90"><MessageCircle size={18} /> WhatsApp Us</a>
               <a href={callLink} className="btn-gold flex items-center gap-2 rounded-full px-6 py-3 font-semibold"><Phone size={17} /> {site.phone}</a>
             </div>
             <p className="mt-4 inline-flex items-center gap-2 text-xs text-sand/55"><ShieldCheck size={14} /> Policies last reviewed June 2026 · subject to change without notice.</p>
