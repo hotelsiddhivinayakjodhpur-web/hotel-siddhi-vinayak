@@ -1,87 +1,51 @@
-import { Star, MessageSquare, TrendingUp, BadgeCheck } from "lucide-react";
+import { Star } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import SectionTitle from "@/components/SectionTitle";
 import { site } from "@/lib/config";
-import { reviews, gbpStats } from "@/lib/data";
+import { reviews } from "@/lib/data";
 
-function Stars({ value }: { value: number }) {
-  return (
-    <div className="flex gap-0.5" aria-hidden="true">
-      {Array.from({ length: 5 }).map((_, i) => {
-        const fill = Math.min(1, Math.max(0, value - i));
-        return (
-          <span key={i} className="relative">
-            <Star size={18} className="text-gold/30" />
-            <span className="absolute inset-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
-              <Star size={18} className="fill-gold text-gold" />
-            </span>
-          </span>
-        );
-      })}
-    </div>
-  );
-}
-
-// Social proof built on the REAL Google Business Profile numbers — volume of
-// reviews + interactions is the credibility lever, and the CTA drives GBP clicks.
+// Real Google reviews only (lib/data.ts). The aggregate shown is the live GBP
+// rating — never rounded up or hidden.
 const googleReviewsUrl = site.social.google || "https://www.google.com/maps/search/?api=1&query=Hotel+Siddhi+Vinayak+Jodhpur";
 
 export default function Reviews() {
+  const shown = reviews.slice(0, 3);
   return (
-    <section className="bg-white py-20">
+    <section className="bg-ink py-24 text-sand sm:py-28">
       <div className="mx-auto max-w-7xl px-6">
-        <SectionTitle eyebrow="Guest Reviews" title="Trusted by Thousands of Guests" subtitle="846+ guest reviews from real stays — see why travellers choose us in Jodhpur." />
-
-        {/* Credibility — review VOLUME and multi-platform presence (rating de-emphasised) */}
-        <div className="grid gap-5 sm:grid-cols-3">
-          <Reveal>
-            <div className="flex h-full flex-col items-center justify-center rounded-2xl bg-sand p-7 text-center">
-              <MessageSquare className="text-gold-dark" size={26} />
-              <span className="mt-2 font-serif text-4xl text-ink">{gbpStats.reviewCount.toLocaleString("en-IN")}+</span>
-              <p className="mt-1 text-sm text-ink/60">Guest Reviews</p>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="eyebrow text-gold-light">Guest reviews</p>
+            <h2 className="mt-5 font-serif text-4xl sm:text-5xl">What guests say after they stay</h2>
+          </div>
+          <div className="flex items-center gap-5 lg:col-span-5 lg:justify-end">
+            <span className="font-serif text-6xl">{site.rating.value}</span>
+            <div>
+              <div className="flex gap-0.5" aria-label={`${site.rating.value} out of 5`}>
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} size={16} className={i < Math.floor(site.rating.value) ? "fill-gold-rich text-gold-rich" : "text-sand/30"} />
+                ))}
+              </div>
+              <p className="mt-1 text-sm text-sand/65">{site.rating.count}+ reviews on Google</p>
             </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="flex h-full flex-col items-center justify-center rounded-2xl bg-sand p-7 text-center">
-              <BadgeCheck className="text-gold-dark" size={26} />
-              <span className="mt-2 font-serif text-2xl text-ink leading-tight">Rated across<br />6 platforms</span>
-              <p className="mt-1 text-sm text-ink/60">Booking.com, MakeMyTrip, Agoda, Tripadvisor & Google</p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <div className="flex h-full flex-col items-center justify-center rounded-2xl bg-sand p-7 text-center">
-              <TrendingUp className="text-gold-dark" size={26} />
-              <span className="mt-2 font-serif text-4xl text-ink">{gbpStats.interactions.toLocaleString("en-IN")}+</span>
-              <p className="mt-1 text-sm text-ink/60">Recent profile interactions</p>
-            </div>
-          </Reveal>
+          </div>
         </div>
 
-        {/* Real review cards appear here once added to lib/data.ts (reviews[]). */}
-        {reviews.length > 0 && (
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {reviews.map((r, i) => (
-              <Reveal key={r.author} delay={i * 0.1}>
-                <figure className="flex h-full flex-col rounded-2xl bg-sand p-6 shadow-sm">
-                  <Stars value={r.rating} />
-                  <blockquote className="mt-4 flex-1 text-ink/75 leading-relaxed">“{r.text}”</blockquote>
-                  <figcaption className="mt-5 flex items-center justify-between border-t border-gold/20 pt-4">
-                    <span className="font-medium text-ink">{r.author}</span>
-                    {r.source && <span className="text-xs text-ink/50">via {r.source}</span>}
-                  </figcaption>
+        {shown.length > 0 && (
+          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-sand/10 md:grid-cols-3">
+            {shown.map((r, i) => (
+              <Reveal key={r.author} delay={i * 0.08} className="bg-ink">
+                <figure className="flex h-full flex-col p-8">
+                  <blockquote className="flex-1 font-serif text-xl leading-snug text-sand/90">“{r.text}”</blockquote>
+                  <figcaption className="mt-8 text-sm text-sand/55">{r.author}{r.source ? ` · ${r.source}` : ""}</figcaption>
                 </figure>
               </Reveal>
             ))}
           </div>
         )}
 
-        <div className="mt-10 flex flex-col items-center gap-3 text-center">
-          <p className="flex items-center gap-2 text-sm text-ink/60"><BadgeCheck size={16} className="text-gold-dark" /> Verified Google Business Profile · {site.address.locality}, {site.address.region}</p>
-          <a href={googleReviewsUrl} target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-6 py-3 font-medium text-ink transition hover:bg-sand">
-            Read &amp; write reviews on Google
-          </a>
-        </div>
+        <a href={googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="btn-outline-lux mt-10 inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold">
+          Read all reviews on Google
+        </a>
       </div>
     </section>
   );

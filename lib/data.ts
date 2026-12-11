@@ -27,7 +27,7 @@ export const rooms: Room[] = [
     size: "220 sq ft",
     occupancy: "2 Guests",
     bed: "1 Double Bed",
-    image: "/images/rooms/deluxe-room/deluxe-room-jodhpur-01.webp",
+    image: "/images/v2/deluxe-room/deluxe-01.webp",
     description:
       "A cosy, air-conditioned room with a comfortable double bed, modern bathroom and all essentials for a restful stay in the heart of Jodhpur.",
     amenities: ["Air Conditioning", "Free Wi-Fi", "LED TV", "Hot Water", "Daily Housekeeping", "Room Service"],
@@ -42,7 +42,7 @@ export const rooms: Room[] = [
     size: "300 sq ft",
     occupancy: "2-3 Guests",
     bed: "1 King Bed", // VERIFY: king bed + sitting area (per description)
-    image: "/images/rooms/super-deluxe-room/super-deluxe-room-jodhpur-01.webp",
+    image: "/images/v2/super-deluxe-room/super-deluxe-01.webp",
     description:
       "A spacious, premium room with upgraded furnishings and a private sitting area — our best value for couples and business travellers.",
     amenities: ["Air Conditioning", "Free Wi-Fi", "Smart TV", "Mini Fridge", "Room Service", "Work Desk", "Hot Water"],
@@ -57,7 +57,7 @@ export const rooms: Room[] = [
     size: "320 sq ft",
     occupancy: "3 Guests",
     bed: "1 Double Bed + 1 Single Bed", // VERIFY: matches the room photos (double + single)
-    image: "/images/rooms/triple-deluxe-room/triple-deluxe-room-jodhpur-01.webp",
+    image: "/images/v2/triple-deluxe-room/triple-deluxe-01.webp",
     description:
       "A roomy, air-conditioned room comfortably sleeping three — ideal for friends and small families travelling together.",
     amenities: ["Air Conditioning", "Free Wi-Fi", "Smart TV", "Hot Water", "Room Service", "Extra Bedding"],
@@ -72,7 +72,7 @@ export const rooms: Room[] = [
     size: "450 sq ft",
     occupancy: "4 Guests",
     bed: "2 Double Beds", // VERIFY: 4-bed sleeping arrangement (2 doubles vs 4 singles)
-    image: "/images/rooms/family-four-bed-room/family-four-bed-room-jodhpur-01.webp",
+    image: "/images/v2/family-four-bed-room/family-01.webp",
     description:
       "Our largest room with four-bed comfort and extra space — the perfect choice for families exploring the Blue City together.",
     amenities: ["Air Conditioning", "Free Wi-Fi", "Smart TV", "Mini Fridge", "Room Service", "Family Friendly", "Hot Water"],

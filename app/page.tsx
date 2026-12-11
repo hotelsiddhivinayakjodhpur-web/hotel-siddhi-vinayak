@@ -1,28 +1,42 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Wifi, Car, Coffee, ShieldCheck, MapPin, Star, ArrowRight, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageCircle, Phone, Star } from "lucide-react";
 import Reveal from "@/components/Reveal";
-import SectionTitle from "@/components/SectionTitle";
 import InquiryForm from "@/components/InquiryForm";
 import MapEmbed from "@/components/MapEmbed";
-import TrustStrip from "@/components/TrustStrip";
-import Counters from "@/components/Counters";
 import Reviews from "@/components/Reviews";
-import BookDirect from "@/components/BookDirect";
-import RealTimeAvailability from "@/components/RealTimeAvailability";
-import AvailableOn from "@/components/AvailableOn";
-import InstagramFollow from "@/components/InstagramFollow";
-import HeroVideo from "@/components/HeroVideo";
 import { HotelSchema } from "@/components/Schema";
-import { site, whatsappLink, VIDEO_READY, bookingLink, BOOKING_TAGLINE } from "@/lib/config";
+import { site, whatsappLink, callLink, bookingLink } from "@/lib/config";
 import { rooms } from "@/lib/data";
 import { attractionsData } from "@/lib/attractions";
+import { v2, roomCover } from "@/lib/photos";
 
-const features = [
-  { icon: Wifi, title: "Free Wi-Fi", desc: "High-speed internet in every room." },
-  { icon: Car, title: "Free Parking", desc: "Secure on-site parking for guests." },
-  { icon: Coffee, title: "Room Service", desc: "In-room dining and refreshments." },
-  { icon: ShieldCheck, title: "24×7 Front Desk", desc: "Round-the-clock assistance." },
+const facts = [
+  { k: "350 m", v: "to Jodhpur Railway Station" },
+  { k: "24 × 7", v: "front desk & check-in help" },
+  { k: `${site.rating.value}★`, v: `${site.rating.count}+ Google reviews` },
+  { k: "Free", v: "Wi-Fi & on-site parking" },
+];
+
+const reasons = [
+  { n: "01", t: "Walk from the train", d: "Jodhpur Junction is about 350 m away — a five-minute walk or a two-minute auto ride. Late arrivals are welcome; the desk is open all night." },
+  { n: "02", t: "Clean, air-conditioned rooms", d: "Twenty rooms across four categories, each with AC, hot water, Wi-Fi, a TV and daily housekeeping." },
+  { n: "03", t: "Rooftop with a fort view", d: "Eat on the terrace with Mehrangarh Fort on the skyline — lit up gold after dark." },
+  { n: "04", t: "Families feel at home", d: "Triple and four-bed rooms, vegetarian food, room service and a team that knows Jodhpur." },
+];
+
+const distances = [
+  { place: "Jodhpur Railway Station", d: "350 m · 5 min walk" },
+  { place: "Clock Tower & Sardar Market", d: "≈ 3 km · 12 min" },
+  { place: "Mehrangarh Fort", d: "≈ 4 km · 15 min" },
+  { place: "Jodhpur Airport", d: "≈ 5 km · 20 min" },
+  { place: "Umaid Bhawan Palace", d: "≈ 6 km · 20 min" },
+];
+
+const directBenefits = [
+  { t: "Best available rate", d: "No OTA commission is added when you book with us directly." },
+  { t: "Instant confirmation", d: "Live rates and rooms from our booking engine, with secure payment." },
+  { t: "Talk to the hotel", d: "Early check-in, extra bed or a station pickup — just WhatsApp the front desk." },
 ];
 
 export default function Home() {
@@ -30,199 +44,296 @@ export default function Home() {
     <>
       <HotelSchema />
 
-      {/* Hero */}
-      <section className="relative h-screen min-h-[600px] flex items-center justify-center text-center">
-        {/* Mobile: static image = fast LCP. Desktop: ambient hero video. */}
+      {/* ── HERO ─────────────────────────────────────────────── */}
+      <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink">
         <Image
-          src="/images/hero/super-deluxe-310-hero.webp"
-          alt="Premium Super Deluxe Room 310 at Hotel Siddhi Vinayak, Jodhpur — full room with bed, wardrobe, curtains and seating"
-          fill priority sizes="100vw"
-          className={`object-cover object-center ${VIDEO_READY ? "md:hidden" : ""}`}
+          src={v2.heroNight.src}
+          alt={v2.heroNight.alt}
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+          quality={70}
+          className="object-cover object-[60%_50%]"
         />
-        {VIDEO_READY && (
-          <div className="absolute inset-0 hidden md:block">
-            <HeroVideo
-              src="/videos/hero.mp4"
-              poster="/videos/hero-poster.jpg"
-              alt="Hotel Siddhi Vinayak, Jodhpur — walkthrough"
-            />
-          </div>
-        )}
         <div className="absolute inset-0 hero-overlay-home" />
-        <Reveal className="relative z-10 px-6">
-          <p className="text-gold-gradient uppercase tracking-[0.25em] text-xs sm:text-sm mb-4 font-semibold [text-shadow:0_2px_12px_rgba(0,0,0,0.6)]">Best Budget Hotel Near Jodhpur Railway Station</p>
-          <h1 className="font-serif text-[2.75rem] sm:text-6xl lg:text-7xl text-sand max-w-4xl mx-auto [text-shadow:0_2px_4px_rgba(0,0,0,0.5),0_10px_34px_rgba(0,0,0,0.6)]">
-            Comfortable Stay in the Heart of Jodhpur
+
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-10 pt-36 sm:pb-14">
+          <p className="eyebrow text-gold-light">Hotel Siddhi Vinayak · Jodhpur, Rajasthan</p>
+          <h1 className="mt-5 max-w-3xl font-serif text-[2.6rem] leading-[1.02] text-sand sm:text-6xl lg:text-[5.2rem]">
+            Your calm base in Jodhpur, 350 m from the railway station
           </h1>
-          <p className="mt-5 text-sand/95 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed [text-shadow:0_2px_14px_rgba(0,0,0,0.7)]">
-            Clean Rooms • Family Friendly • Free Wi-Fi • 350 m from Railway Station
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-sand/80 sm:text-lg">
+            Twenty clean, air-conditioned rooms, a 24-hour front desk and a rooftop with Mehrangarh Fort on the skyline. Book direct for our best rate.
           </p>
-          {/* Primary action is the direct booking engine (check live availability),
-              with WhatsApp + Rooms as secondary paths. */}
-          <div className="mt-9 flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={bookingLink} target="_blank" rel="noopener noreferrer"
-              className="btn-gold rounded-full px-8 py-4 text-[15px] font-semibold tracking-wide">
-              Book Now — Check Availability
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href={bookingLink} target="_blank" rel="noopener noreferrer" className="btn-brass inline-flex items-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold">
+              Check availability <ArrowUpRight size={17} />
             </a>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"
-              className="btn-outline-lux rounded-full px-8 py-4 text-[15px] font-semibold tracking-wide">
-              Book Direct on WhatsApp
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-outline-lux inline-flex items-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold">
+              <MessageCircle size={17} /> WhatsApp us
             </a>
-            <Link href="/rooms"
-              className="btn-outline-lux rounded-full px-8 py-4 text-[15px] font-semibold tracking-wide">
-              View Rooms &amp; Rates
-            </Link>
+            <a href={callLink} className="inline-flex items-center gap-2 px-3 py-4 text-[15px] font-medium text-sand/85 hover:text-sand">
+              <Phone size={16} /> {site.phone}
+            </a>
           </div>
-          <p className="mt-5 text-sm text-sand [text-shadow:0_2px_12px_rgba(0,0,0,0.7)]">
-            Best price guaranteed when you book direct · {BOOKING_TAGLINE}
-          </p>
-          <p className="mt-3 text-sm text-sand [text-shadow:0_2px_12px_rgba(0,0,0,0.7)]">
-            Trusted by Guests on Booking.com, MakeMyTrip, Agoda &amp; Expedia
-          </p>
-          <a href={site.social.google} target="_blank" rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-2 rounded-full glass px-5 py-2 text-sand transition hover:bg-ink/50">
-            <Star size={16} className="fill-gold text-gold" aria-hidden="true" />
-            <span className="text-sm font-medium">{site.rating.value}★ from {site.rating.count}+ Google Reviews</span>
-          </a>
-        </Reveal>
-      </section>
 
-      {/* Trust strip — why book direct */}
-      <TrustStrip />
-
-      {/* Animated stats */}
-      <Counters />
-
-      {/* Real-time availability + booking engine */}
-      <RealTimeAvailability />
-
-      {/* Features */}
-      <section className="py-20 bg-white">
-        <div className="mx-auto max-w-7xl px-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((f, i) => (
-            <Reveal key={f.title} delay={i * 0.1} className="text-center">
-              <div className="group mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gold-sheen text-ink shadow-gold transition-transform duration-300 hover:scale-110">
-                <f.icon size={28} />
+          <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-sand/15 bg-sand/15 sm:grid-cols-4">
+            {facts.map((f) => (
+              <div key={f.v} className="bg-ink/55 px-5 py-4 backdrop-blur-sm">
+                <dt className="sr-only">{f.v}</dt>
+                <dd className="font-serif text-2xl text-sand sm:text-3xl">{f.k}</dd>
+                <dd className="mt-1 text-xs text-sand/70 sm:text-sm">{f.v}</dd>
               </div>
-              <h3 className="font-serif text-xl text-ink">{f.title}</h3>
-              <p className="mt-2 text-sm text-ink/60">{f.desc}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Rooms preview */}
-      <section className="py-20 bg-sand">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionTitle eyebrow="Our Rooms" title="Stay in Comfort" subtitle="Four room categories — from Deluxe to Family Four Bed — for a restful stay in the Blue City." />
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {rooms.map((r, i) => (
-              <Reveal key={r.slug} delay={i * 0.1}>
-                <Link href={`/rooms/${r.slug}`} className="card-lux group block h-full overflow-hidden rounded-2xl bg-white gold-frame">
-                  <div className="relative h-60 overflow-hidden">
-                    <Image src={r.image} alt={`${r.name} at Hotel Siddhi Vinayak, Jodhpur`} fill className="object-cover img-zoom" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
-                    <span className="absolute top-4 right-4 inline-flex items-center gap-1 rounded-full bg-gold-cta px-3 py-1 text-xs font-semibold text-ink shadow-gold">
-                      <Users size={12} /> {r.occupancy}
-                    </span>
-                    <span className="absolute bottom-4 left-4 rounded-full glass px-3 py-1 text-xs font-medium text-sand">
-                      Live Rates &amp; Availability
-                    </span>
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-serif text-2xl text-ink">{r.name}</h3>
-                    <p className="mt-2 text-sm text-ink/60 line-clamp-2">{r.description}</p>
-                    <span className="mt-4 inline-flex items-center gap-1 text-gold-dark font-semibold group-hover:gap-2 transition-all">
-                      View room <ArrowRight size={16} />
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* About strip */}
-      <section className="py-20 bg-white">
-        <div className="mx-auto max-w-7xl px-6 grid gap-12 lg:grid-cols-2 items-center">
-          <Reveal>
-            <div className="relative h-80 sm:h-96 rounded-2xl overflow-hidden shadow-lg">
-              <Image src="/images/rooms/super-deluxe-room/super-deluxe-room-jodhpur-02.webp" alt="Super Deluxe room at Hotel Siddhi Vinayak, Jodhpur" fill className="object-cover" />
-            </div>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <p className="text-gold uppercase tracking-[0.3em] text-xs mb-3">About the Hotel</p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-ink">A Warm Welcome in the Heart of Jodhpur</h2>
-            <p className="mt-5 text-ink/70 leading-relaxed">
-              Located moments from the railway station and the old city, Hotel Siddhi Vinayak combines easy access,
-              friendly service and comfortable rooms. Whether you are here to explore Mehrangarh Fort or passing
-              through Marwar, we make sure your stay feels like home.
+      {/* ── INTRO ────────────────────────────────────────────── */}
+      <section className="grain py-24 sm:py-32">
+        <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="eyebrow text-gold-dark">Welcome</p>
+            <h2 className="mt-5 font-serif text-4xl text-ink sm:text-5xl">
+              A family-run hotel where your Jodhpur trip begins.
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-ink/70">
+              Opposite M.G. Hospital near Jalori Gate, we&apos;re close to the station, the old city and the fort — so you spend less time in traffic and more time in the Blue City.
             </p>
-            <div className="mt-6 flex items-center gap-2 text-ink">
-              <Star className="fill-gold text-gold" size={20} />
-              <span className="font-medium">{site.rating.count}+ Guest Reviews</span>
-              <span className="text-ink/50 text-sm">across Booking.com, MakeMyTrip, Agoda, Tripadvisor &amp; Google</span>
+            <div className="mt-10 grid grid-cols-2 gap-4">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl">
+                <Image src={v2.entrance.src} alt={v2.entrance.alt} fill sizes="(max-width:1024px) 50vw, 20vw" className="object-cover" />
+              </div>
+              <div className="relative mt-10 aspect-[3/4] overflow-hidden rounded-2xl">
+                <Image src={v2.receptionDesk.src} alt={v2.receptionDesk.alt} fill sizes="(max-width:1024px) 50vw, 20vw" className="object-cover object-[60%_50%]" />
+              </div>
             </div>
-            <Link href="/about" className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sand transition hover:bg-gold hover:text-ink">
-              Learn More <ArrowRight size={16} />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Attractions preview */}
-      <section className="py-20 bg-sand">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionTitle eyebrow="Explore Jodhpur" title="Nearby Attractions" subtitle="The best of the Blue City, just minutes away." />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {attractionsData.slice(0, 3).map((a, i) => (
-              <Reveal key={a.slug} delay={i * 0.1}>
-                <Link href={`/attractions/${a.slug}`} className="group relative block h-64 overflow-hidden rounded-2xl">
-                  <Image src={a.gallery[0].src} alt={a.name} fill className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width:640px) 100vw, 33vw" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
-                  <div className="absolute bottom-0 p-5 text-sand">
-                    <p className="flex items-center gap-1 text-xs text-gold"><MapPin size={13} /> {a.distance}</p>
-                    <h3 className="font-serif text-xl">{a.name}</h3>
+          </div>
+          <ol className="lg:col-span-6 lg:col-start-7 lg:pt-16">
+            {reasons.map((r, i) => (
+              <Reveal key={r.n} delay={i * 0.06}>
+                <li className="grid grid-cols-[3.5rem_1fr] gap-4 border-t border-ink/10 py-8">
+                  <span className="font-serif text-xl text-gold-dark">{r.n}</span>
+                  <div>
+                    <h3 className="font-serif text-2xl text-ink">{r.t}</h3>
+                    <p className="mt-2 leading-relaxed text-ink/65">{r.d}</p>
                   </div>
-                </Link>
+                </li>
               </Reveal>
             ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ── ROOMS ────────────────────────────────────────────── */}
+      <section className="bg-stone-50 py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div>
+              <p className="eyebrow text-gold-dark">Rooms</p>
+              <h2 className="mt-5 max-w-xl font-serif text-4xl text-ink sm:text-5xl">Four ways to stay</h2>
+            </div>
+            <Link href="/rooms" className="inline-flex items-center gap-2 font-semibold text-ink hover:gap-3 transition-all">
+              Compare all rooms <ArrowRight size={17} />
+            </Link>
           </div>
-          <div className="text-center mt-10">
-            <Link href="/nearby-attractions" className="inline-flex items-center gap-2 text-gold-dark font-medium hover:gap-3 transition-all">
-              View All Attractions <ArrowRight size={16} />
+
+          <div className="mt-14 grid gap-x-8 gap-y-16 md:grid-cols-2">
+            {rooms.map((r, i) => {
+              const cover = roomCover(r.slug);
+              return (
+                <Reveal key={r.slug} delay={(i % 2) * 0.08}>
+                  <article className="group">
+                    <Link href={`/rooms/${r.slug}`} className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-stone-200">
+                      <Image
+                        src={cover?.src || r.image}
+                        alt={cover?.alt || `${r.name} at Hotel Siddhi Vinayak, Jodhpur`}
+                        fill
+                        sizes="(max-width:768px) 100vw, 50vw"
+                        className="img-zoom object-cover"
+                      />
+                      <span className="absolute left-4 top-4 rounded-full bg-sand/90 px-3 py-1 text-xs font-semibold text-ink">{r.highlight}</span>
+                    </Link>
+                    <div className="mt-6 flex items-start justify-between gap-6">
+                      <div>
+                        <h3 className="font-serif text-3xl text-ink">
+                          <Link href={`/rooms/${r.slug}`}>{r.name}</Link>
+                        </h3>
+                        <p className="mt-2 text-sm text-ink/60">{r.occupancy} · {r.bed} · {r.size}</p>
+                        <p className="mt-3 max-w-md leading-relaxed text-ink/70">{r.bestFor}.</p>
+                      </div>
+                      <span className="shrink-0 text-right text-xs uppercase tracking-[0.18em] text-ink/45">{r.count} {r.count > 1 ? "rooms" : "room"}</span>
+                    </div>
+                    <div className="mt-5 flex flex-wrap gap-3">
+                      <Link href={`/rooms/${r.slug}`} className="btn-ghost-dark inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">
+                        View room <ArrowRight size={15} />
+                      </Link>
+                      <a href={bookingLink} target="_blank" rel="noopener noreferrer" aria-label={`Book the ${r.name} — live rate`} className="btn-gold inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">
+                        Live rate &amp; book <ArrowUpRight size={15} />
+                      </a>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ── ROOFTOP ──────────────────────────────────────────── */}
+      <section className="relative overflow-hidden bg-indigo-deep py-24 text-sand sm:py-32">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-12">
+          <div className="relative lg:col-span-7">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+              <Image src={v2.terraceNight.src} alt={v2.terraceNight.alt} fill sizes="(max-width:1024px) 100vw, 58vw" className="object-cover" />
+            </div>
+            <div className="absolute -bottom-10 right-4 hidden w-[42%] overflow-hidden rounded-2xl border-4 border-indigo-deep sm:block">
+              <div className="relative aspect-[4/3]">
+                <Image src={v2.fortViewDay.src} alt={v2.fortViewDay.alt} fill sizes="25vw" className="object-cover" />
+              </div>
+            </div>
+          </div>
+          <div className="lg:col-span-5 lg:pl-6">
+            <p className="eyebrow text-gold-light">Rooftop &amp; dining</p>
+            <h2 className="mt-5 font-serif text-4xl sm:text-5xl">Dinner with Mehrangarh on the skyline</h2>
+            <p className="mt-6 text-lg leading-relaxed text-sand/75">
+              Our rooftop terrace looks straight across the old city to the fort. Come up for morning chai, or stay for a freshly cooked vegetarian dinner as the fort lights up.
+            </p>
+            <ul className="mt-8 space-y-3 text-sand/80">
+              <li className="flex gap-3"><span className="mt-2.5 h-px w-6 bg-gold-light" />Pure-vegetarian Indian &amp; Marwari dishes</li>
+              <li className="flex gap-3"><span className="mt-2.5 h-px w-6 bg-gold-light" />Room service through the day</li>
+              <li className="flex gap-3"><span className="mt-2.5 h-px w-6 bg-gold-light" />Breakfast and meal plans on request</li>
+            </ul>
+            <Link href="/restaurant" className="btn-brass mt-10 inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold">
+              See the rooftop &amp; menu <ArrowRight size={16} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Guest reviews — social proof before the booking ask */}
+      {/* ── GALLERY STRIP ────────────────────────────────────── */}
+      <section className="py-24 sm:py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="flex items-end justify-between gap-6">
+            <div>
+              <p className="eyebrow text-gold-dark">Inside the hotel</p>
+              <h2 className="mt-5 font-serif text-4xl text-ink sm:text-5xl">A look inside</h2>
+            </div>
+            <Link href="/gallery" className="hidden items-center gap-2 font-semibold text-ink hover:gap-3 transition-all sm:inline-flex">
+              Full gallery <ArrowRight size={17} />
+            </Link>
+          </div>
+          <div className="mt-12 grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[220px] md:grid-cols-4">
+            {[
+              { img: v2.lobby, cls: "col-span-2 row-span-2" },
+              { img: roomCover("family-four-bed-room")!, cls: "" },
+              { img: v2.corridor, cls: "" },
+              { img: v2.rooftopDining, cls: "" },
+              { img: roomCover("triple-deluxe-room")!, cls: "" },
+            ].map(({ img, cls }) => (
+              <Link key={img.src} href="/gallery" className={`group relative overflow-hidden rounded-2xl ${cls}`}>
+                <Image src={img.src} alt={img.alt} fill sizes="(max-width:768px) 50vw, 25vw" className="img-zoom object-cover" />
+              </Link>
+            ))}
+          </div>
+          <Link href="/gallery" className="mt-8 inline-flex items-center gap-2 font-semibold text-ink sm:hidden">
+            Full gallery <ArrowRight size={17} />
+          </Link>
+        </div>
+      </section>
+
+      {/* ── BOOK DIRECT ──────────────────────────────────────── */}
+      <section className="bg-stone-100 py-24 sm:py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="eyebrow text-gold-dark">Book direct</p>
+              <h2 className="mt-5 font-serif text-4xl text-ink sm:text-5xl">Skip the middleman. Talk to the hotel.</h2>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href={bookingLink} target="_blank" rel="noopener noreferrer" className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold">
+                  Check availability <ArrowUpRight size={16} />
+                </a>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-ghost-dark inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold">
+                  <MessageCircle size={16} /> WhatsApp
+                </a>
+              </div>
+            </div>
+            <div className="grid gap-8 sm:grid-cols-3 lg:col-span-7">
+              {directBenefits.map((b) => (
+                <div key={b.t} className="border-t border-ink/15 pt-6">
+                  <h3 className="font-serif text-2xl text-ink">{b.t}</h3>
+                  <p className="mt-3 leading-relaxed text-ink/65">{b.d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── REVIEWS ──────────────────────────────────────────── */}
       <Reviews />
 
-      {/* Book direct — OTA trust + commission-free direct CTAs */}
-      <BookDirect />
-
-      {/* Ratings + Available On — verified property links across every OTA */}
-      <AvailableOn />
-
-      {/* Instagram — authentic social proof + follow */}
-      <InstagramFollow />
-
-      {/* Inquiry + Map */}
-      <section className="py-20 bg-white">
-        <div className="mx-auto max-w-7xl px-6 grid gap-10 lg:grid-cols-2">
-          <div>
-            <SectionTitle title="Book Your Stay" subtitle="Send us your dates and we'll confirm availability over WhatsApp." />
-            <InquiryForm />
-            <p className="mt-4 text-sm text-ink/70">
-              Prefer instant confirmation? <Link href="/booking" className="font-semibold text-gold-dark hover:underline">Book direct online</Link>.
-              {" "}Booking for a group, family function or wedding? <Link href="/booking-inquiry" className="font-semibold text-gold-dark hover:underline">Send a booking inquiry</Link>.
-            </p>
+      {/* ── LOCATION ─────────────────────────────────────────── */}
+      <section className="bg-stone-50 py-24 sm:py-28">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="eyebrow text-gold-dark">Location</p>
+            <h2 className="mt-5 font-serif text-4xl text-ink sm:text-5xl">Close to everything you came for</h2>
+            <p className="mt-6 leading-relaxed text-ink/65">{site.address.street}, {site.address.locality} {site.address.postalCode}</p>
+            <dl className="mt-8">
+              {distances.map((d) => (
+                <div key={d.place} className="flex items-baseline justify-between gap-6 border-t border-ink/10 py-4">
+                  <dt className="text-ink">{d.place}</dt>
+                  <dd className="shrink-0 text-sm text-ink/55">{d.d}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link href="/nearby-attractions" className="mt-6 inline-flex items-center gap-2 font-semibold text-ink hover:gap-3 transition-all">
+              Things to do nearby <ArrowRight size={17} />
+            </Link>
           </div>
-          <div>
-            <SectionTitle title="Find Us" subtitle="Conveniently located near Jodhpur Railway Station." />
+          <div className="lg:col-span-7">
             <MapEmbed />
+          </div>
+        </div>
+      </section>
+
+      {/* ── EXPLORE ──────────────────────────────────────────── */}
+      <section className="py-24 sm:py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <p className="eyebrow text-gold-dark">Explore Jodhpur</p>
+          <h2 className="mt-5 font-serif text-4xl text-ink sm:text-5xl">The Blue City, minutes away</h2>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {attractionsData.slice(0, 3).map((a) => (
+              <Link key={a.slug} href={`/attractions/${a.slug}`} className="group block">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                  <Image src={a.gallery[0].src} alt={a.name} fill sizes="(max-width:640px) 100vw, 33vw" className="img-zoom object-cover" />
+                </div>
+                <p className="mt-4 text-xs uppercase tracking-[0.18em] text-ink/50">{a.distance}</p>
+                <h3 className="mt-1 font-serif text-2xl text-ink">{a.name}</h3>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── ENQUIRY ──────────────────────────────────────────── */}
+      <section className="bg-stone-100 py-24 sm:py-28">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="eyebrow text-gold-dark">Enquire</p>
+            <h2 className="mt-5 font-serif text-4xl text-ink sm:text-5xl">Send your dates — we reply on WhatsApp</h2>
+            <p className="mt-6 leading-relaxed text-ink/65">
+              Prefer instant confirmation? <Link href="/booking" className="font-semibold text-ink underline underline-offset-4">Book direct online</Link>.
+              {" "}Booking for a group, family function or wedding? <Link href="/booking-inquiry" className="font-semibold text-ink underline underline-offset-4">Send a booking inquiry</Link>.
+            </p>
+            <a href={site.social.google} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 text-sm text-ink/70 hover:text-ink">
+              <Star size={15} className="fill-gold text-gold" /> {site.rating.value} on Google from {site.rating.count}+ reviews
+            </a>
+          </div>
+          <div className="rounded-3xl bg-sand p-6 shadow-luxe sm:p-10 lg:col-span-7">
+            <InquiryForm />
           </div>
         </div>
       </section>

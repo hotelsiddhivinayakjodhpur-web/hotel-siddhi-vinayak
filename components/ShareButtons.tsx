@@ -15,7 +15,7 @@ export default function ShareButtons({ url, title }: { url: string; title: strin
   const [copied, setCopied] = useState(false);
   const enc = encodeURIComponent;
   const links = [
-    { label: "WhatsApp", href: `https://wa.me/?text=${enc(`${title} ${url}`)}`, Icon: MessageCircle, cls: "hover:bg-[#25D366] hover:text-white hover:border-[#25D366]" },
+    { label: "WhatsApp", href: `https://wa.me/?text=${enc(`${title} ${url}`)}`, Icon: MessageCircle, cls: "hover:bg-[#1f9e55] hover:text-white hover:border-[#25D366]" },
     { label: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`, Icon: Facebook, cls: "hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2]" },
     { label: "X", href: `https://twitter.com/intent/tweet?text=${enc(title)}&url=${enc(url)}`, Icon: XIcon, cls: "hover:bg-ink hover:text-white hover:border-ink" },
   ];

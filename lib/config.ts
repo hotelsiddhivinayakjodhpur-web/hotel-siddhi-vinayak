@@ -119,3 +119,14 @@ export const PHOTOS_READY = true;
 // — a static, fast-loading image converts better for a room-booking site than the
 // mixed promo reel. Set true only to restore the autoplay video hero.
 export const VIDEO_READY = false;
+
+// SEO landing pages (built in a separate PR). The footer "Popular searches"
+// column only renders once these routes exist — flip to true when they ship.
+export const LANDING_PAGES_LIVE = false;
+export const popularSearches = [
+  { label: "Hotel near Jodhpur Railway Station", href: "/hotel-near-jodhpur-railway-station" },
+  { label: "Budget Hotel in Jodhpur", href: "/budget-hotel-in-jodhpur" },
+  { label: "Family Hotel in Jodhpur", href: "/family-hotel-in-jodhpur" },
+  { label: "Hotel near MG Hospital Jodhpur", href: "/hotel-near-mg-hospital-jodhpur" },
+  { label: "Hotel near Mehrangarh Fort", href: "/hotel-near-mehrangarh-fort-jodhpur" },
+];

@@ -20,7 +20,7 @@ export default function FaqPage() {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <>
-      <PageHero title="Frequently Asked Questions" subtitle="Everything you need to know before you stay." image="/images/rooms/triple-deluxe-room/triple-deluxe-room-jodhpur-01.webp" />
+      <PageHero title="Frequently Asked Questions" subtitle="Everything you need to know before you stay." image="/images/v2/property/reception-desk.webp" />
       <section className="py-16 sm:py-20 bg-sand">
         <div className="mx-auto max-w-3xl px-6 space-y-10">
           {groups.map((g) => (
@@ -57,7 +57,7 @@ export default function FaqPage() {
             <h2 className="font-serif text-2xl text-gold">Still have a question?</h2>
             <p className="mt-2 text-sand/80">Our team replies within minutes on WhatsApp — and books you at the best direct rate.</p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-medium text-white transition hover:opacity-90"><MessageCircle size={18} /> WhatsApp Us</a>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full bg-[#1f9e55] px-6 py-3 font-medium text-white transition hover:opacity-90"><MessageCircle size={18} /> WhatsApp Us</a>
               <a href={callLink} className="btn-gold flex items-center gap-2 rounded-full px-6 py-3 font-semibold"><Phone size={17} /> Call Now</a>
               <Link href="/contact" className="flex items-center gap-2 rounded-full border border-sand/30 px-6 py-3 font-medium text-sand transition hover:bg-sand/10">Contact Page</Link>
             </div>

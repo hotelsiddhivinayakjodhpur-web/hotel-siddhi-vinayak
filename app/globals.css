@@ -2,171 +2,149 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ──────────────────────────────────────────────────────────────────────────
+   v2 design system — "Modern Marwar"
+   Indigo night (logo navy) · sandstone ivory · muted brass.
+   Editorial serif headings (Fraunces) + clean sans body (Manrope).
+   Class names from v1 (.btn-gold, .card-lux, .glass …) are kept and restyled
+   so every existing page picks up the new look without per-page edits.
+   ────────────────────────────────────────────────────────────────────────── */
+
 :root { color-scheme: light; }
 
 html { scroll-behavior: smooth; }
 
 body {
-  background: #F8F4EE; /* Soft Ivory */
-  color: #1F1611;      /* Deep Espresso */
+  background: #F6F1E9;
+  color: #14112B;
   -webkit-font-smoothing: antialiased;
+  line-height: 1.65;
 }
 
-::selection { background: #C8A56A; color: #1F1611; }
+::selection { background: #261668; color: #F6F1E9; }
 
-/* Luxury serif headings — stronger weight + refined tracking for a clear,
-   high-contrast hierarchy. Cormorant Garamond defaults to 400, which reads too
-   thin/weak at display sizes; these weights give H1 real presence and keep H2/H3
-   distinct from body copy. */
-h1 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; }
-h2 { font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
-h3 { font-weight: 600; letter-spacing: -0.01em; }
+h1, h2, h3, h4 { font-variation-settings: "opsz" 96, "SOFT" 30; }
+h1 { font-weight: 500; letter-spacing: -0.025em; line-height: 1.04; }
+h2 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+h3 { font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
 h4 { font-weight: 600; }
-/* Comfortable body rhythm for readability */
-body { line-height: 1.6; }
 p { text-wrap: pretty; }
 
 @layer components {
-  /* Dark luxury hero overlay with a soft vignette for strong text contrast */
+  /* Page-hero overlay — indigo tint with a soft bottom fade for legibility */
   .hero-overlay {
     background:
-      radial-gradient(120% 120% at 50% 28%, rgba(31,22,17,0.30) 0%, rgba(31,22,17,0.72) 72%, rgba(31,22,17,0.86) 100%),
-      linear-gradient(to bottom, rgba(31,22,17,0.45), rgba(31,22,17,0.80));
+      linear-gradient(180deg, rgba(20,17,43,0.55) 0%, rgba(20,17,43,0.25) 35%, rgba(20,17,43,0.70) 100%);
   }
-
-  /* Homepage hero — overlay reduced ~20% (brighter, more welcoming) with a
-     subtle premium gold gradient. A focused centre scrim keeps text readable. */
   .hero-overlay-home {
     background:
-      radial-gradient(78% 68% at 50% 50%, rgba(31,22,17,0.56) 0%, rgba(31,22,17,0.26) 58%, rgba(31,22,17,0.06) 100%),
-      radial-gradient(120% 120% at 50% 30%, rgba(31,22,17,0.18) 0%, rgba(31,22,17,0.44) 72%, rgba(31,22,17,0.58) 100%),
-      linear-gradient(115deg, rgba(212,175,55,0.15) 0%, transparent 42%, rgba(200,165,106,0.18) 100%);
+      linear-gradient(90deg, rgba(14,11,34,0.82) 0%, rgba(14,11,34,0.45) 45%, rgba(14,11,34,0.05) 75%),
+      linear-gradient(180deg, rgba(14,11,34,0.55) 0%, rgba(14,11,34,0) 22%, rgba(14,11,34,0) 70%, rgba(14,11,34,0.55) 100%);
   }
 
-  /* Glassmorphism — for hero chips/cards over imagery */
   .glass {
-    background: rgba(31, 22, 17, 0.34);
-    backdrop-filter: blur(12px) saturate(130%);
-    -webkit-backdrop-filter: blur(12px) saturate(130%);
-    border: 1px solid rgba(232, 216, 181, 0.28);
+    background: rgba(20, 17, 43, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(246, 241, 233, 0.18);
   }
   .glass-light {
-    background: rgba(248, 244, 238, 0.14);
-    backdrop-filter: blur(10px) saturate(120%);
-    -webkit-backdrop-filter: blur(10px) saturate(120%);
-    border: 1px solid rgba(232, 216, 181, 0.30);
+    background: rgba(246, 241, 233, 0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(246, 241, 233, 0.25);
   }
 
-  /* Primary gold-gradient CTA with a sweeping shine on hover */
+  /* Primary CTA — solid indigo, quiet hover. (Name kept from v1.) */
   .btn-gold {
-    position: relative;
-    overflow: hidden;
-    background-image: linear-gradient(135deg, #C8A56A 0%, #D4AF37 100%);
-    color: #1F1611;
-    box-shadow: 0 10px 28px -10px rgba(200, 165, 106, 0.55);
-    transition: transform .3s ease, box-shadow .3s ease, filter .3s ease;
+    background: #261668;
+    color: #F6F1E9;
+    letter-spacing: 0.01em;
+    transition: background-color .25s ease, transform .25s ease, box-shadow .25s ease;
+    box-shadow: 0 10px 24px -14px rgba(38,22,104,0.8);
   }
-  .btn-gold:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 36px -10px rgba(212, 175, 55, 0.62);
-    filter: brightness(1.04);
-  }
-  .btn-gold::after {
-    content: "";
-    position: absolute;
-    top: 0; left: -120%;
-    width: 55%; height: 100%;
-    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);
-    transform: skewX(-20deg);
-    transition: left .6s ease;
-  }
-  .btn-gold:hover::after { left: 140%; }
+  .btn-gold:hover { background: #1B1250; transform: translateY(-1px); }
 
-  /* Outline / ghost luxury button */
+  /* Accent CTA — brass, for use on dark backgrounds */
+  .btn-brass {
+    background: #C99A5B;
+    color: #14112B;
+    transition: background-color .25s ease, transform .25s ease;
+  }
+  .btn-brass:hover { background: #D9AE73; transform: translateY(-1px); }
+
   .btn-outline-lux {
-    border: 1px solid rgba(232, 216, 181, 0.6);
-    color: #F8F4EE;
-    transition: background-color .3s ease, color .3s ease, border-color .3s ease, transform .3s ease;
+    border: 1px solid rgba(246, 241, 233, 0.55);
+    color: #F6F1E9;
+    transition: background-color .25s ease, color .25s ease;
   }
-  .btn-outline-lux:hover {
-    background: #F8F4EE;
-    color: #1F1611;
-    transform: translateY(-2px);
-  }
+  .btn-outline-lux:hover { background: #F6F1E9; color: #14112B; }
 
-  /* Premium card lift + depth */
+  .btn-ghost-dark {
+    border: 1px solid rgba(20, 17, 43, 0.2);
+    color: #14112B;
+    transition: background-color .25s ease, border-color .25s ease;
+  }
+  .btn-ghost-dark:hover { background: #14112B; color: #F6F1E9; border-color: #14112B; }
+
   .card-lux {
-    transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, border-color .4s ease;
-    box-shadow: 0 12px 36px -18px rgba(31,22,17,0.30);
+    transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease;
+    box-shadow: 0 1px 0 rgba(20,17,43,0.06);
   }
   .card-lux:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 30px 56px -24px rgba(31,22,17,0.45);
+    transform: translateY(-4px);
+    box-shadow: 0 24px 50px -30px rgba(20,17,43,0.45);
   }
 
-  /* Gold border accent for important sections/cards */
-  .gold-frame {
-    border: 1px solid rgba(200, 165, 106, 0.45);
-    box-shadow: inset 0 0 0 1px rgba(232, 216, 181, 0.22), 0 14px 44px -20px rgba(31,22,17,0.30);
-  }
+  .gold-frame { border: 1px solid rgba(20, 17, 43, 0.08); }
 
-  /* Luxury centered divider with a gold diamond */
-  .lux-divider {
-    display: flex;
+  /* Section label: small caps with a short rule — replaces the v1 diamond */
+  .eyebrow {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.85rem;
+    gap: 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
   }
-  .lux-divider::before,
-  .lux-divider::after {
+  .eyebrow::before {
     content: "";
+    width: 2rem;
     height: 1px;
-    width: 3.25rem;
-    background: linear-gradient(to right, transparent, #C8A56A);
-  }
-  .lux-divider::after { background: linear-gradient(to left, transparent, #C8A56A); }
-  .lux-diamond {
-    width: 9px; height: 9px;
-    transform: rotate(45deg);
-    background: linear-gradient(135deg, #E8D8B5, #C8A56A);
-    box-shadow: 0 0 0 3px rgba(200,165,106,0.18);
+    background: currentColor;
+    opacity: 0.6;
   }
 
-  /* Gold gradient text for accents */
-  .text-gold-gradient {
-    background: linear-gradient(120deg, #E8D8B5, #C8A56A 45%, #D4AF37);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+  .lux-divider { display: none; }
+  .lux-diamond { display: none; }
+
+  .text-gold-gradient { color: #D9B47E; }
 }
 
 @layer utilities {
-  /* Image zoom-on-hover helper (apply to the <img> with group on parent) */
-  .img-zoom { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
-  .group:hover .img-zoom { transform: scale(1.08); }
+  .img-zoom { transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .group:hover .img-zoom { transform: scale(1.045); }
 
-  /* Premium nav link — animated gold underline grows from the left on hover /
-     active. Pair with aria-current="page" on the active link. */
   .nav-link { position: relative; }
   .nav-link::after {
     content: "";
     position: absolute;
     left: 0; right: 0; bottom: -6px;
-    height: 1.5px;
-    background: linear-gradient(to right, #C8A56A, #D4AF37);
+    height: 1px;
+    background: currentColor;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform .35s cubic-bezier(.2,.7,.2,1);
   }
   .nav-link:hover::after,
   .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-link::after { transition: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btn-gold::after, .card-lux, .img-zoom { transition: none; }
+  .nav-link::after, .card-lux, .img-zoom, .btn-gold, .btn-brass { transition: none; }
 }

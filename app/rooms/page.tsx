@@ -22,7 +22,7 @@ export default function RoomsPage() {
     <>
       <RoomsSchema />
       <BreadcrumbSchema items={[{ name: "Home", path: "/" }, { name: "Rooms", path: "/rooms" }]} />
-      <PageHero title="Rooms & Suites" subtitle="Four room categories, comfortable and well-appointed for every traveller." image="/images/rooms/covers/rooms-hero.webp" />
+      <PageHero title="Rooms & Suites" subtitle="Four room categories, comfortable and well-appointed for every traveller." image="/images/v2/super-deluxe-room/super-deluxe-03.webp" />
       <section className="py-20 bg-sand">
         <div className="mx-auto max-w-6xl px-6 space-y-12">
           {rooms.map((r, i) => (
@@ -62,7 +62,7 @@ export default function RoomsPage() {
                     </a>
                     <a href={whatsappLink(`Hi! I'd like to enquire about the ${r.name} at Hotel Siddhi Vinayak. Please share the best available rate.`)}
                       target="_blank" rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 font-medium text-white transition hover:opacity-90">
+                      className="inline-flex items-center gap-2 rounded-full bg-[#1f9e55] px-5 py-3 font-medium text-white transition hover:opacity-90">
                       <MessageCircle size={17} /> WhatsApp
                     </a>
                     <a href={callLink} className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-5 py-3 font-semibold text-gold-dark transition hover:bg-gold/10">
