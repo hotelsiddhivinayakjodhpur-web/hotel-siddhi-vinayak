@@ -190,7 +190,7 @@ export const reviews: Review[] = [
 // Live Google Business Profile signals (Jan–Jun 2026) used for social proof.
 export const gbpStats = {
   ratingValue: 3.7,
-  reviewCount: 791,
+  reviewCount: 846,
   interactions: 4055, // profile interactions in the period
 };
 

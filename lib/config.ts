@@ -4,7 +4,7 @@ export const site = {
   legalName: "Hotel Siddhi Vinayak",
   tagline: "Comfort & Hospitality in the Blue City",
   description:
-    "Hotel Siddhi Vinayak is a comfortable, well-located hotel in Jodhpur, Rajasthan — opposite M.G. Hospital near Jalori Gate, about 350 m from Jodhpur Railway Station — offering clean air-conditioned rooms, free Wi-Fi, free parking, a sun terrace, a travel desk and warm hospitality with easy access to Mehrangarh Fort and the old city.",
+    "Official site of Hotel Siddhi Vinayak, Jodhpur: clean AC rooms 350 m from Jodhpur Railway Station, opp. MG Hospital. Free Wi-Fi & parking. Book direct.",
   // The ONE canonical domain for the entire brand. Drives all SEO: canonical
   // tags, sitemap, robots, OG/Twitter URLs, and JSON-LD @id/url. No other domain
   // is referenced anywhere in this codebase.
@@ -31,8 +31,8 @@ export const site = {
   // dynamic via the Stayflexi booking engine.
   priceRange: "₹₹",
   currency: "INR",
-  // Live Google Business Profile rating (Jan–Jun 2026): 3.7★ from 791+ reviews.
-  rating: { value: 3.7, count: 791 },
+  // Live Google Business Profile rating (checked 11 Dec 2026): 3.7★ from 846 reviews.
+  rating: { value: 3.7, count: 846 },
   checkIn: "11:00",
   checkOut: "11:00",
   social: {
@@ -59,7 +59,7 @@ export const site = {
 export type Ota = { name: string; url: string; brand: string; rating?: number; reviews?: number };
 
 export const otas: Ota[] = [
-  { name: "Google", url: site.social.google, brand: "#4285F4", rating: 3.7, reviews: 791 },
+  { name: "Google", url: site.social.google, brand: "#4285F4", rating: 3.7, reviews: 846 },
   { name: "Booking.com", url: "https://www.booking.com/hotel/in/siddhi-vinayak-jodhpur.html", brand: "#003580" },
   { name: "MakeMyTrip", url: "https://www.makemytrip.com/hotels/hotel_siddhi_vinayak-details-jodhpur.html", brand: "#EB2026" },
   { name: "Agoda", url: "https://www.agoda.com/hotel-siddhi-vinayak-h52657289/hotel/jodhpur-in.html", brand: "#5C2D91" },
