@@ -1,3 +1,4 @@
+import DirectOffer from "@/components/DirectOffer";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -130,6 +131,7 @@ export default async function RoomCategoryPage({ params }: { params: Promise<{ s
                 <p className="mt-4 font-serif text-2xl text-gold-dark">Live Rates &amp; Availability</p>
                 <p className="text-xs text-ink/55">Real-time pricing from our booking engine.</p>
                 <p className="mt-1 text-xs text-ink/55">Best rate guaranteed when you book direct — no OTA commission.</p>
+                <DirectOffer className="mt-3" />
                 <a href={bookingLink} target="_blank" rel="noopener noreferrer" className="btn-gold mt-5 flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold">
                   <CalendarCheck size={18} /> Check Availability &amp; Book
                 </a>

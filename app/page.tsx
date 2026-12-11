@@ -34,7 +34,7 @@ const distances = [
 ];
 
 const directBenefits = [
-  { t: "Best available rate", d: "No OTA commission is added when you book with us directly." },
+  { t: "10% off with code VINAYAK10", d: "Book direct on our website and enter code VINAYAK10 at checkout. No OTA commission is added." },
   { t: "Instant confirmation", d: "Live rates and rooms from our booking engine, with secure payment." },
   { t: "Talk to the hotel", d: "Early check-in, extra bed or a station pickup — just WhatsApp the front desk." },
 ];

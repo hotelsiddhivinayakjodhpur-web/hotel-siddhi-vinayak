@@ -1,3 +1,4 @@
+import DirectOffer from "@/components/DirectOffer";
 import type { Metadata } from "next";
 import { Phone, MessageCircle, CalendarCheck, ArrowRight, RefreshCw } from "lucide-react";
 import PageHero from "@/components/PageHero";
@@ -34,6 +35,7 @@ export default function BookingPage() {
             <RefreshCw size={15} /> Live inventory
           </span>
           <h2 className="mt-4 font-serif text-3xl text-ink sm:text-4xl">Check Live Availability</h2>
+          <DirectOffer className="mt-4" />
           <p className="mx-auto mt-3 max-w-xl text-ink/70">
             Rates and availability are updated in real time through Stayflexi. Pick your dates for an
             instant, secure confirmation — at our best available direct rate.
