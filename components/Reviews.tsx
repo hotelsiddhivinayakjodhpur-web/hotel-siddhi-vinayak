@@ -30,7 +30,7 @@ export default function Reviews() {
   return (
     <section className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-6">
-        <SectionTitle eyebrow="Guest Reviews" title="Trusted by Thousands of Guests" subtitle="791+ guest reviews from real stays — see why travellers choose us in Jodhpur." />
+        <SectionTitle eyebrow="Guest Reviews" title="Trusted by Thousands of Guests" subtitle="846+ guest reviews from real stays — see why travellers choose us in Jodhpur." />
 
         {/* Credibility — review VOLUME and multi-platform presence (rating de-emphasised) */}
         <div className="grid gap-5 sm:grid-cols-3">

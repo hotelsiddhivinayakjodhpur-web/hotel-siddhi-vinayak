@@ -39,6 +39,11 @@ export default function Footer() {
               </li>
             ))}
           </ul>
+          <h4 className="text-gold font-medium uppercase tracking-wider text-sm mt-6 mb-4">Book Direct</h4>
+          <ul className="space-y-2 text-sm">
+            <li><Link href="/booking" className="hover:text-gold">Book Direct (Best Rate)</Link></li>
+            <li><Link href="/booking-inquiry" className="hover:text-gold">Group, Family &amp; Wedding Inquiry</Link></li>
+          </ul>
         </nav>
 
         <div>

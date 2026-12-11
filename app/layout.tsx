@@ -31,7 +31,7 @@ import { site } from "@/lib/config";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Best Hotel in Jodhpur, Rajasthan`,
+    default: `${site.name} Jodhpur | Official Site, Near Railway Station`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -46,13 +46,13 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} | Best Hotel in Jodhpur`,
+    title: `${site.name} Jodhpur | Official Site, Near Railway Station`,
     description: site.description,
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Hotel Siddhi Vinayak — budget hotel near Jodhpur Railway Station" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | Jodhpur`,
+    title: `${site.name} Jodhpur | Official Site`,
     description: site.description,
     images: ["/og-image.jpg"],
   },

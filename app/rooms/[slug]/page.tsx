@@ -134,6 +134,9 @@ export default async function RoomCategoryPage({ params }: { params: Promise<{ s
                 <Link href="/contact" className="mt-3 flex items-center justify-center gap-2 rounded-full border border-ink/15 px-6 py-3 font-medium text-ink transition hover:bg-sand">
                   Send an Enquiry
                 </Link>
+                <Link href="/booking-inquiry" className="mt-3 block text-center text-sm font-medium text-gold-dark hover:underline">
+                  Need 2+ rooms, a group or a wedding block? Send a booking inquiry
+                </Link>
               </div>
             </Reveal>
           </div>

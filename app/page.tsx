@@ -215,6 +215,10 @@ export default function Home() {
           <div>
             <SectionTitle title="Book Your Stay" subtitle="Send us your dates and we'll confirm availability over WhatsApp." />
             <InquiryForm />
+            <p className="mt-4 text-sm text-ink/70">
+              Prefer instant confirmation? <Link href="/booking" className="font-semibold text-gold-dark hover:underline">Book direct online</Link>.
+              {" "}Booking for a group, family function or wedding? <Link href="/booking-inquiry" className="font-semibold text-gold-dark hover:underline">Send a booking inquiry</Link>.
+            </p>
           </div>
           <div>
             <SectionTitle title="Find Us" subtitle="Conveniently located near Jodhpur Railway Station." />
