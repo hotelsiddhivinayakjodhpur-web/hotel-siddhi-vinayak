@@ -22,8 +22,8 @@ export const rooms: Room[] = [
   {
     slug: "deluxe-room",
     name: "Deluxe Room",
-    roomNumbers: [202, 204, 205, 207, 208, 210],
-    count: 6,
+    roomNumbers: [205, 207, 208, 210],
+    count: 4,
     size: "220 sq ft",
     occupancy: "2 Guests",
     bed: "1 Double Bed",
@@ -52,8 +52,8 @@ export const rooms: Room[] = [
   {
     slug: "triple-deluxe-room",
     name: "Triple Deluxe Room",
-    roomNumbers: [201, 203, 206, 209],
-    count: 4,
+    roomNumbers: [201, 202, 203, 204, 206, 209], // 202 & 204 converted to Triple Deluxe (Oct 2026)
+    count: 6,
     size: "320 sq ft",
     occupancy: "3 Guests",
     bed: "1 Double Bed + 1 Single Bed", // VERIFY: matches the room photos (double + single)
