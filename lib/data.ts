@@ -130,13 +130,15 @@ export const faqs: Faq[] = [
   { category: "Rooms", q: "What room types do you offer and how are rates decided?", a: "Four room categories on an EP (room-only) plan: Deluxe, Super Deluxe, Triple Deluxe and Family Four Bed. Rates are dynamic and update in real time with demand, season and dates — tap Book Now to see today's live rate and availability for your dates, or message us on WhatsApp for the best available rate." },
 
   // ── Parking & Transport ──
-  { category: "Parking & Transport", q: "Is free parking available?", a: "Yes, free on-site parking is available for guests travelling by car, and we also have an EV charging point." },
+  { category: "Parking & Transport", q: "Is free parking available?", a: "Yes, parking is free for guests. You can park free in the general parking right outside the hotel, and we also have our own free hotel parking about 150 metres away, an easy 2-minute walk. We also have an EV charging point." },
+  { category: "Parking & Transport", q: "Where is the hotel's own parking?", a: "Our in-house guest parking is about 150 metres from the hotel, within walking distance. Our front desk will guide you there on arrival, or you can use the free general parking right outside the hotel." },
   { category: "Parking & Transport", q: "Can you arrange local sightseeing or taxi services?", a: "Yes — our travel desk can arrange taxis, day trips and guided sightseeing to Mehrangarh, the Bishnoi villages, Osian and more. Just ask at the front desk or on WhatsApp." },
   { category: "Parking & Transport", q: "Do you offer airport or station pickup?", a: "Yes, we can arrange paid pickup and drop for the airport or railway station. Please share your arrival details via WhatsApp or call us in advance." },
 
   // ── Food ──
   { category: "Food", q: "Does the hotel have a restaurant?", a: "Yes, the hotel has an in-house restaurant serving freshly prepared vegetarian Indian meals, including local Marwari favourites." },
   { category: "Food", q: "Is breakfast available?", a: "Yes. Our standard tariff is room-only (EP), and breakfast or meal packages can be added — ask us on WhatsApp for current options." },
+  { category: "Food", q: "Can I bring outside food or order food delivery?", a: "No. As per hotel policy, outside food and food delivery are not allowed. Our in-house restaurant and room service serve freshly prepared vegetarian meals throughout the day." },
   { category: "Food", q: "Can food be served to the room?", a: "Yes, room service brings meals and refreshments to your door through the day." },
 
   // ── Policies ──

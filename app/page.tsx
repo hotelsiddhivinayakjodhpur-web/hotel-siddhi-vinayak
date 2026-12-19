@@ -15,7 +15,7 @@ const facts = [
   { k: "350 m", v: "to Jodhpur Railway Station" },
   { k: "24 × 7", v: "front desk & check-in help" },
   { k: `${site.rating.value}★`, v: `${site.rating.count}+ Google reviews` },
-  { k: "Free", v: "Wi-Fi & on-site parking" },
+  { k: "Free", v: "Wi-Fi & parking" },
 ];
 
 const reasons = [

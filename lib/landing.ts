@@ -54,7 +54,7 @@ export const landings: Landing[] = [
     heroImage: v2.building.src,
     intro: [
       "Hotel Siddhi Vinayak is about 350 metres from Jodhpur Railway Station (Jodhpur Junction): roughly a 5-minute walk, or a 2-minute auto-rickshaw ride. We are on MG Hospital Road, opposite M.G. Hospital near Jalori Gate.",
-      "Our front desk is open 24 hours, so late-night and early-morning train arrivals are welcome. Every room is air-conditioned, with free Wi-Fi, hot water and daily housekeeping, and free on-site parking if you are driving.",
+      "Our front desk is open 24 hours, so late-night and early-morning train arrivals are welcome. Every room is air-conditioned, with free Wi-Fi, hot water and daily housekeeping, and free parking if you are driving (right outside the hotel, plus our own guest parking about 150 m away).",
     ],
     pointsTitle: "Why train travellers stay with us",
     points: [
@@ -91,7 +91,7 @@ export const landings: Landing[] = [
     pointsTitle: "What you get for your money",
     points: [
       { title: "Clean AC rooms", desc: "Every room has air conditioning, hot water round the clock, a TV and fresh linen." },
-      { title: "Free extras", desc: "Free Wi-Fi throughout the hotel and free on-site parking." },
+      { title: "Free extras", desc: "Free Wi-Fi throughout the hotel and free parking outside the hotel or at our own guest parking 150 m away." },
       { title: "Central location", desc: "Near the station, the old city and the Clock Tower market, so you save on taxis." },
       { title: "Pure-veg restaurant", desc: "In-house vegetarian meals and room service, with a rooftop that looks at Mehrangarh Fort." },
     ],
@@ -102,7 +102,7 @@ export const landings: Landing[] = [
       { q: "What is the room rate?", a: "Rates are dynamic and change with dates and demand. Tap Check availability to see the live rate for your dates, or WhatsApp us for the best available rate." },
       { q: "Which is the most affordable room?", a: "The Deluxe Room: 220 sq ft for 2 guests, with one double bed, AC, free Wi-Fi, TV and hot water." },
       { q: "Are there any hidden charges?", a: "No. The booking engine shows the full price before you pay. Our standard tariff is room-only (EP); meals can be added if you want them." },
-      { q: "Is parking free?", a: "Yes, on-site parking is free for guests, and there is an EV charging point." },
+      { q: "Is parking free?", a: "Yes, parking is free for guests: general parking right outside the hotel, plus our own guest parking about 150 metres away (2-minute walk). There is also an EV charging point." },
       bookingFaq,
     ],
     ctaLine: "See today's live rate for your dates and book direct with no commission added.",
