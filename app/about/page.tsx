@@ -32,7 +32,7 @@ const whyChooseUs = [
 const highlights = [
   { icon: BedDouble, title: "Room Categories", desc: "Deluxe, Super Deluxe, Triple Deluxe and Family Four-Bed rooms to suit every traveller." },
   { icon: UtensilsCrossed, title: "Restaurant", desc: "In-house dining serving fresh, hygienic vegetarian meals — including local Marwari favourites." },
-  { icon: Car, title: "Free Parking", desc: "Free in-house parking just 150 m from the hotel (an easy walk), plus an EV charging point." },
+  { icon: Car, title: "Free Parking", desc: "Free public parking right outside the hotel, plus free in-house parking 150 m away (an easy walk) and an EV charging point." },
   { icon: Wifi, title: "Free Wi-Fi", desc: "Complimentary high-speed Wi-Fi throughout the hotel for work and streaming." },
   { icon: Compass, title: "Travel Assistance", desc: "Airport and railway pickups, sightseeing and day trips arranged by our travel desk." },
   { icon: MapIcon, title: "Local Guidance", desc: "Real local hosts to help you plan routes, timings and the best places to eat and shop." },

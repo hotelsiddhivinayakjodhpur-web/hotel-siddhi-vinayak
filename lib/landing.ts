@@ -102,7 +102,7 @@ export const landings: Landing[] = [
       { q: "What is the room rate?", a: "Rates are dynamic and change with dates and demand. Tap Check availability to see the live rate for your dates, or WhatsApp us for the best available rate." },
       { q: "Which is the most affordable room?", a: "The Deluxe Room: 220 sq ft for 2 guests, with one double bed, AC, free Wi-Fi, TV and hot water." },
       { q: "Are there any hidden charges?", a: "No. The booking engine shows the full price before you pay. Our standard tariff is room-only (EP); meals can be added if you want them." },
-      { q: "Is parking free?", a: "Yes. Our in-house parking is free for guests. It is about 150 m from the hotel, an easy walk, and there is an EV charging point." },
+      { q: "Is parking free?", a: "Yes. There is free public parking right outside the hotel, and our free in-house parking is about 150 m away, an easy walk. There is also an EV charging point." },
       bookingFaq,
     ],
     ctaLine: "See today's live rate for your dates and book direct with no commission added.",
