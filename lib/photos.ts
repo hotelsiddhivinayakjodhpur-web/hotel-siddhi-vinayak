@@ -17,6 +17,10 @@ export const v2 = {
   receptionFront: P("property/reception-front.webp", `Lobby and lift at ${H}`, 1600, 900),
   corridor: P("property/corridor.webp", `Room corridor at ${H}`, 1536, 1024),
   terraceNight: P("rooftop/rooftop-terrace-night.webp", `Rooftop seating at night, ${H}`, 1448, 1086),
+  parkingCars: P("parking/parking-cars.webp", `Free in-house parking, 150 m walk from ${H}`, 1200, 1600),
+  parkingDriveway: P("parking/parking-driveway.webp", `In-house parking area of ${H}, 150 m from the hotel`, 1200, 1600),
+  parkingEntry: P("parking/parking-entry.webp", `Entry to the free in-house parking of ${H}`, 1200, 1600),
+  parkingLane: P("parking/parking-lane.webp", `Parking lane at ${H} in-house parking, Jodhpur`, 1200, 1600),
   rooftopDining: P("rooftop/rooftop-dining.webp", `Rooftop dining tables, ${H}`, 1448, 1086),
   fortViewDay: P("rooftop/mehrangarh-view-day.webp", `View of Mehrangarh Fort from the rooftop of ${H}`, 1448, 1086),
   terraceDay: P("rooftop/rooftop-terrace-day.webp", `Rooftop terrace by day with fort view, ${H}`, 1448, 1086),
@@ -66,7 +70,7 @@ export const roomPhotos: Record<string, Img[]> = {
 export const roomCover = (slug: string): Img | undefined => roomPhotos[slug]?.[0];
 
 export type V2GalleryImage = Img & { category: string };
-export const v2GalleryCategories = ["All", "Rooms", "Rooftop", "Property"] as const;
+export const v2GalleryCategories = ["All", "Rooms", "Rooftop", "Property", "Parking"] as const;
 export const v2Gallery: V2GalleryImage[] = [
   { ...v2.heroNight, category: "Rooftop" },
   { ...roomPhotos["super-deluxe-room"][0], category: "Rooms" },
@@ -90,4 +94,8 @@ export const v2Gallery: V2GalleryImage[] = [
   { ...roomPhotos["super-deluxe-room"][5], category: "Rooms" },
   { ...roomPhotos["super-deluxe-room"][9], category: "Rooms" },
   { ...v2.receptionFront, category: "Property" },
+  { ...v2.parkingCars, category: "Parking" },
+  { ...v2.parkingDriveway, category: "Parking" },
+  { ...v2.parkingEntry, category: "Parking" },
+  { ...v2.parkingLane, category: "Parking" },
 ];
