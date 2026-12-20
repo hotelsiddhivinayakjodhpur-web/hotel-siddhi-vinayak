@@ -130,7 +130,7 @@ export const faqs: Faq[] = [
   { category: "Rooms", q: "What room types do you offer and how are rates decided?", a: "Four room categories on an EP (room-only) plan: Deluxe, Super Deluxe, Triple Deluxe and Family Four Bed. Rates are dynamic and update in real time with demand, season and dates — tap Book Now to see today's live rate and availability for your dates, or message us on WhatsApp for the best available rate." },
 
   // ── Parking & Transport ──
-  { category: "Parking & Transport", q: "Is free parking available?", a: "Yes, free on-site parking is available for guests travelling by car, and we also have an EV charging point." },
+  { category: "Parking & Transport", q: "Is free parking available?", a: "Yes. Free in-house parking is available for guests travelling by car. The parking is about 150 m from the hotel, an easy walk, and we also have an EV charging point. Free general parking is also available outside the hotel." },
   { category: "Parking & Transport", q: "Can you arrange local sightseeing or taxi services?", a: "Yes — our travel desk can arrange taxis, day trips and guided sightseeing to Mehrangarh, the Bishnoi villages, Osian and more. Just ask at the front desk or on WhatsApp." },
   { category: "Parking & Transport", q: "Do you offer airport or station pickup?", a: "Yes, we can arrange paid pickup and drop for the airport or railway station. Please share your arrival details via WhatsApp or call us in advance." },
 
