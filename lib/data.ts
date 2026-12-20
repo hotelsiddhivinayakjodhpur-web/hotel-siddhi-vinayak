@@ -137,6 +137,7 @@ export const faqs: Faq[] = [
   // ── Food ──
   { category: "Food", q: "Does the hotel have a restaurant?", a: "Yes, the hotel has an in-house restaurant serving freshly prepared vegetarian Indian meals, including local Marwari favourites." },
   { category: "Food", q: "Is breakfast available?", a: "Yes. Our standard tariff is room-only (EP), and breakfast or meal packages can be added — ask us on WhatsApp for current options." },
+  { category: "Food", q: "Can I bring outside food or order food delivery?", a: "No. As per hotel policy, outside food and food delivery are not allowed. Our in-house restaurant and room service serve freshly prepared vegetarian meals throughout the day." },
   { category: "Food", q: "Can food be served to the room?", a: "Yes, room service brings meals and refreshments to your door through the day." },
 
   // ── Policies ──
