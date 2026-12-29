@@ -1062,4 +1062,73 @@ export const posts: BlogPost[] = [
     relatedAttractions: ["mehrangarh-fort", "clock-tower-sardar-market", "jaswant-thada"],
     tags: ["travel tips", "how to reach", "transport", "our hotel"],
   },
+  {
+    slug: "makar-sankranti-kite-festival-jodhpur",
+    title: "Makar Sankranti & the Kite Festival in Jodhpur: A Visitor's Guide",
+    metaTitle: "Makar Sankranti in Jodhpur — Kite Festival Guide & Where to Stay",
+    metaDescription: "Visiting Jodhpur for Makar Sankranti in January? How the city celebrates with kites, the Desert Kite Festival at Polo Ground, rooftop viewing tips, food and a central place to stay.",
+    excerpt: "Every January the Blue City's skies fill with kites. Here's how to enjoy Makar Sankranti in Jodhpur, from rooftop kite flying to the Desert Kite Festival.",
+    date: "2026-12-30",
+    category: "Festivals",
+    hero: B("jodhpur-blue-city", "Rooftops of the Blue City, Jodhpur, where kites fly on Makar Sankranti"),
+    intro: [
+      "Makar Sankranti, usually on 14 January, is one of the most joyful days of the year in Jodhpur. From early morning the rooftops of the old city fill with families, music and colourful kites, and by afternoon the sky over the Blue City is crowded with friendly kite battles.",
+      "If you are planning a January trip, this guide covers how the city celebrates, where to watch, what to eat and how to plan your stay.",
+    ],
+    sections: [
+      {
+        id: "what-is", heading: "What is Makar Sankranti?",
+        body: [
+          "Makar Sankranti marks the sun's move into Capricorn (Makar) and the start of longer days after winter. Across Rajasthan it is celebrated with kite flying, charity and seasonal sweets made with til (sesame) and jaggery. In Jodhpur it is very much a family day, spent on the rooftops.",
+        ],
+      },
+      {
+        id: "kite-festival", heading: "The Desert Kite Festival at Polo Ground",
+        body: [
+          "Rajasthan Tourism has traditionally hosted a kite festival in Jodhpur around Makar Sankranti, at the Polo Ground below Umaid Bhawan Palace, with kite flyers, displays and a festive crowd. Dates and the programme can change from year to year, so check the Rajasthan Tourism website or ask our front desk closer to the day.",
+        ],
+        image: A("umaid-bhawan-palace", "Umaid Bhawan Palace, near the Polo Ground in Jodhpur"),
+      },
+      {
+        id: "where-to-watch", heading: "Where to watch the kites",
+        body: [
+          "The best show is simply the city's rooftops. The old city around the Clock Tower and the lanes below Mehrangarh are full of kite flyers, and the fort's ramparts give a wide view over the Blue City. Go in the late morning or afternoon, when the wind picks up and the sky is busiest.",
+        ],
+        list: [
+          "Old city rooftops around the Clock Tower",
+          "Mehrangarh Fort ramparts for a wide view",
+          "Your hotel's rooftop for a relaxed afternoon",
+        ],
+        image: A("mehrangarh-fort", "Mehrangarh Fort above the Blue City, Jodhpur"),
+      },
+      {
+        id: "food", heading: "Festive food to try",
+        body: [
+          "Look out for til ke laddoo, gajak and other sesame sweets in the markets, along with Jodhpur favourites like mirchi bada and mawa kachori from the old city's famous shops. Winter is the perfect season to snack your way around Sardar Market.",
+        ],
+      },
+      {
+        id: "tips", heading: "Tips for visitors",
+        body: [
+          "Kite strings (manja) can be sharp, so watch your step on rooftops and keep children close. If you are riding a two-wheeler, go slowly and cover your neck. Mornings are cold in January, so carry a warm layer, and book your room early, as the festival week is popular.",
+        ],
+      },
+      {
+        id: "stay", heading: "Where to stay",
+        body: [
+          "Hotel Siddhi Vinayak is near Jodhpur Railway Station, a short ride from the Clock Tower, the old city and the Polo Ground. We have air-conditioned Deluxe, Triple Deluxe, Super Deluxe and Family rooms, a rooftop restaurant and a 24-hour front desk. Book direct on our website and use code VINAYAK10 for 10% off.",
+        ],
+        image: HOTEL,
+      },
+    ],
+    faqs: [
+      { q: "When is Makar Sankranti in Jodhpur?", a: "Makar Sankranti usually falls on 14 January (sometimes 15 January). Kite flying goes on through the day, and many families start the day before." },
+      { q: "Is there a kite festival in Jodhpur?", a: "Rajasthan Tourism has traditionally held a kite festival at the Polo Ground in Jodhpur around Makar Sankranti. Dates can change each year, so check closer to the day." },
+      { q: "Where is the best place to watch kites in Jodhpur?", a: "The old city rooftops around the Clock Tower and the ramparts of Mehrangarh Fort give the best views of the kite-filled sky." },
+      { q: "Is January a good time to visit Jodhpur?", a: "Yes. January has sunny days and cool evenings, ideal for sightseeing. Nights can be chilly, so pack a warm layer." },
+    ],
+    relatedAttractions: ["mehrangarh-fort", "clock-tower-sardar-market", "umaid-bhawan-palace"],
+    tags: ["festivals", "makar sankranti", "kite festival", "january", "winter"],
+  },
 ];
+
