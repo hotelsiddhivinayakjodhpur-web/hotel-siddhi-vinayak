@@ -3,7 +3,7 @@ import Script from "next/script";
 import { useEffect } from "react";
 import { GA_EVENTS, trackEvent, pageCtx, domLocation } from "@/lib/analytics";
 
-// GA4 — Google Analytics 4 via gtag.js. Loaded after the page is interactive
+// GA4 — Google Analytics 4 via gtag.js. The library loads after window load
 // (strategy="lazyOnload") so it never blocks first paint / LCP.
 const GA_ID = "G-FC631B8GVJ";
 
@@ -66,7 +66,9 @@ export default function Analytics() {
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
         strategy="lazyOnload"
       />
-      <Script id="ga4-init" strategy="lazyOnload">
+      {/* Queue stub: tiny inline script, no download. Must exist before the lazy
+          gtag.js so early Book / Call / WhatsApp taps are queued, not dropped. */}
+      <Script id="ga4-init" strategy="afterInteractive">
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
