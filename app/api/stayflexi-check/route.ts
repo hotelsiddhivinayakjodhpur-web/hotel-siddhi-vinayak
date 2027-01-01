@@ -70,7 +70,11 @@ export async function GET() {
   const key = process.env.STAYFLEXI_BOOKING_API_KEY?.trim();
   const pmsId = process.env.STAYFLEXI_PMS_ID?.trim();
   const present = { STAYFLEXI_BOOKING_API_KEY: !!key, STAYFLEXI_PMS_ID: !!pmsId };
-  if (!key) return NextResponse.json({ present });
+  if (!key) {
+    // Names only, to spot a setting saved under a different name.
+    const similarNames = Object.keys(process.env).filter((n) => /stayflexi|sf_|pms|hotel_website/i.test(n));
+    return NextResponse.json({ present, project: process.env.VERCEL_PROJECT_PRODUCTION_URL, similarNames });
+  }
 
   const stay = {
     hotelId: HOTEL_ID,
