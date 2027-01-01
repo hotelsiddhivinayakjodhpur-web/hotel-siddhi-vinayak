@@ -8,7 +8,7 @@ import Reveal from "@/components/Reveal";
 import { rooms } from "@/lib/data";
 import { roomImages } from "@/lib/images";
 import { roomPhotos } from "@/lib/photos";
-import { site, whatsappLink, callLink, bookingLink, PHOTOS_READY } from "@/lib/config";
+import { site, whatsappLink, callLink, bookingLink, bookingLinkProps, PHOTOS_READY, BOOKING_SECURE } from "@/lib/config";
 
 export function generateStaticParams() {
   return rooms.map((r) => ({ slug: r.slug }));
@@ -53,7 +53,7 @@ export default async function RoomCategoryPage({ params }: { params: Promise<{ s
     offers: {
       "@type": "Offer",
       availability: "https://schema.org/InStock",
-      url: bookingLink,
+      url: new URL(bookingLink, site.url).href,
     },
   };
   const breadcrumb = {
@@ -132,10 +132,10 @@ export default async function RoomCategoryPage({ params }: { params: Promise<{ s
                 <p className="text-xs text-ink/55">Real-time pricing from our booking engine.</p>
                 <p className="mt-1 text-xs text-ink/55">Best rate guaranteed when you book direct — no OTA commission.</p>
                 <DirectOffer className="mt-3" />
-                <a href={bookingLink} target="_blank" rel="noopener noreferrer" className="btn-gold mt-5 flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold">
+                <a {...bookingLinkProps} className="btn-gold mt-5 flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold">
                   <CalendarCheck size={18} /> Check Availability &amp; Book
                 </a>
-                <p className="mt-2 text-center text-[11px] text-ink/45">Real-time rates &amp; availability · Secure booking powered by Stayflexi</p>
+                <p className="mt-2 text-center text-[11px] text-ink/45">Real-time rates &amp; availability · {BOOKING_SECURE}</p>
                 <a href={enquiry} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#1f9e55] px-6 py-3 font-medium text-white transition hover:bg-[#178a49]">
                   <MessageCircle size={18} /> Enquire on WhatsApp
                 </a>

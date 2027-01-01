@@ -1,6 +1,7 @@
 "use client";
 import Script from "next/script";
 import { useEffect } from "react";
+import { bookingLink } from "@/lib/config";
 
 // Meta (Facebook) Pixel via fbq. Loaded after the page is interactive so it
 // never blocks first paint. Runs alongside GA4 — independent of it.
@@ -21,7 +22,7 @@ export default function MetaPixel() {
       if (!a || !window.fbq) return;
       const href = a.getAttribute("href") || "";
       const text = (a.textContent || "").trim().toLowerCase();
-      if (/stayflexi\.com/i.test(href)) {
+      if (/stayflexi\.com/i.test(href) || href === bookingLink) {
         window.fbq("trackCustom", "BookNowClick", { link_url: href });
       } else if (/^tel:/i.test(href)) {
         window.fbq("trackCustom", "CallNowClick", { link_url: href });

@@ -9,7 +9,7 @@ import SectionTitle from "@/components/SectionTitle";
 import { BreadcrumbSchema } from "@/components/Schema";
 import SocialLinks from "@/components/SocialLinks";
 import { CalendarCheck } from "lucide-react";
-import { site, whatsappLink, callLink, bookingLink, BOOKING_TAGLINE, BOOKING_SECURE } from "@/lib/config";
+import { site, whatsappLink, callLink, bookingLinkProps, BOOKING_TAGLINE, BOOKING_SECURE } from "@/lib/config";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -71,7 +71,7 @@ export default function ContactPage() {
           <h2 className="font-serif text-2xl sm:text-3xl text-gold">Book Direct for the Best Rate</h2>
           <p className="mx-auto mt-2 max-w-xl text-sand/80">No booking fees, no OTA commission — just our best available rate, {BOOKING_TAGLINE.toLowerCase()} and instant confirmation.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <a href={bookingLink} target="_blank" rel="noopener noreferrer" className="btn-gold flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold"><CalendarCheck size={19} /> Check Availability &amp; Book</a>
+            <a {...bookingLinkProps} className="btn-gold flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold"><CalendarCheck size={19} /> Check Availability &amp; Book</a>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full bg-[#1f9e55] px-7 py-3.5 font-semibold text-white transition hover:opacity-90"><MessageCircle size={19} /> Book on WhatsApp</a>
             <a href={callLink} className="flex items-center gap-2 rounded-full border border-sand/30 px-7 py-3.5 font-semibold text-sand transition hover:bg-sand/10"><Phone size={18} /> Call to Book</a>
           </div>

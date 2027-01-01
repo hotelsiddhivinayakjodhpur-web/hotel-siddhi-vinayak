@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { site, callLink, whatsappLink, bookingLink, BOOKING_SECURE, LANDING_PAGES_LIVE, popularSearches } from "@/lib/config";
+import { site, callLink, whatsappLink, bookingLinkProps, BOOKING_SECURE, LANDING_PAGES_LIVE, popularSearches } from "@/lib/config";
 import { legalLinks } from "@/components/LegalPage";
 import SocialLinks from "@/components/SocialLinks";
 
@@ -34,7 +34,7 @@ export default function Footer() {
             <p className="mt-4 font-serif text-3xl text-sand sm:text-4xl">The best rate is always on our own website and on WhatsApp.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a href={bookingLink} target="_blank" rel="noopener noreferrer" className="btn-brass inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold">
+            <a {...bookingLinkProps} className="btn-brass inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold">
               Check availability <ArrowUpRight size={16} />
             </a>
             <Link href="/booking" className="btn-outline-lux inline-flex items-center rounded-full px-6 py-3.5 font-semibold">Book Direct (Best Rate)</Link>

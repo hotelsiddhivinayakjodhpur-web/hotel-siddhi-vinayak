@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
+// Same rule as lib/booking/settings.ts, fixed at build time so that every "Book"
+// link knows where to point. Changing BOOKING_MODE needs a redeploy.
+const directBooking =
+  process.env.VERCEL_ENV === "production" ? process.env.BOOKING_MODE === "live" : process.env.BOOKING_MODE !== "off";
+
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_DIRECT_BOOKING: directBooking ? "1" : "" },
   images: {
     // Serve modern formats first; Next negotiates per-browser. AVIF ~30% smaller
     // than WebP → faster LCP on image-heavy hotel pages.

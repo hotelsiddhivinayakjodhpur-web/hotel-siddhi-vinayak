@@ -1,6 +1,6 @@
 import { CalendarCheck, ShieldCheck, RefreshCw, BadgePercent, Tag, ArrowRight } from "lucide-react";
 import SectionTitle from "@/components/SectionTitle";
-import { bookingLink, BOOKING_TAGLINE, BOOKING_SECURE } from "@/lib/config";
+import { bookingLinkProps, BOOKING_TAGLINE, BOOKING_SECURE } from "@/lib/config";
 
 // Trust badges requested by the property.
 const badges = [
@@ -45,9 +45,7 @@ export default function RealTimeAvailability({ light = false }: { light?: boolea
         {/* Booking engine CTA */}
         <div className="mt-9 flex flex-col items-center gap-3">
           <a
-            href={bookingLink}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...bookingLinkProps}
             className="btn-gold inline-flex items-center gap-2 rounded-full px-8 py-3.5 font-semibold"
           >
             Check Availability &amp; Book <ArrowRight size={18} />

@@ -1,5 +1,5 @@
 import { Phone, MessageCircle } from "lucide-react";
-import { whatsappLink, callLink, bookingLink, DIRECT_OFFER } from "@/lib/config";
+import { whatsappLink, callLink, bookingLinkProps, DIRECT_OFFER } from "@/lib/config";
 
 // Mobile bottom bar: Call · WhatsApp as quiet icons, Book Direct as the clear
 // primary action. Respects the home-indicator safe area.
@@ -17,7 +17,7 @@ export default function StickyMobileBar() {
         <MessageCircle size={19} />
         <span className="mt-0.5 text-[10px] font-semibold">WhatsApp</span>
       </a>
-      <a href={bookingLink} target="_blank" rel="noopener noreferrer" aria-label="Book direct — real-time availability" className="btn-gold flex flex-1 flex-col items-center justify-center rounded-xl py-2.5 text-center">
+      <a {...bookingLinkProps} aria-label="Book direct — real-time availability" className="btn-gold flex flex-1 flex-col items-center justify-center rounded-xl py-2.5 text-center">
         <span className="text-sm font-semibold leading-tight">Book Direct</span>
         <span className="text-[10px] leading-tight text-sand/70">10% off · code {DIRECT_OFFER.code}</span>
       </a>
