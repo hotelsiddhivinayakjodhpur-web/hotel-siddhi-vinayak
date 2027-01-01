@@ -1,4 +1,8 @@
 // Central business configuration — edit these values to match the real hotel.
+// Business name as registered with Razorpay. It must appear on the policy pages
+// exactly like this for Razorpay's website check.
+export const BUSINESS_NAME = "Panwar Hospitality and Manufacturing";
+
 export const site = {
   name: "Hotel Siddhi Vinayak",
   legalName: "Hotel Siddhi Vinayak",

@@ -8,7 +8,7 @@ import { landings } from "@/lib/landing";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
   const staticRoutes = [
-    "", "/booking", "/booking-inquiry", "/rooms", "/restaurant", "/gallery", "/videos", "/about", "/contact", "/faq", "/blog", "/nearby-attractions", "/hotel-policies",
+    "", "/booking", "/booking-inquiry", "/rooms", "/restaurant", "/gallery", "/videos", "/about", "/contact", "/faq", "/blog", "/nearby-attractions", "/hotel-policies", "/terms", "/refund-policy", "/privacy",
   ].map((path) => ({
     url: `${base}${path}`,
     lastModified: new Date(),

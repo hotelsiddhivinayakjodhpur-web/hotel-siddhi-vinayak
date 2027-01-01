@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { site, callLink, whatsappLink, bookingLink, BOOKING_SECURE, LANDING_PAGES_LIVE, popularSearches } from "@/lib/config";
+import { legalLinks } from "@/components/LegalPage";
 import SocialLinks from "@/components/SocialLinks";
 
 const directionsLink = `https://www.google.com/maps/dir/?api=1&destination=${site.geo.lat},${site.geo.lng}`;
@@ -107,7 +108,9 @@ export default function Footer() {
       <div className="border-t border-sand/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-6 pb-24 text-xs text-sand/45 sm:flex-row sm:pb-6">
           <p>© {new Date().getFullYear()} {site.legalName}, Jodhpur, Rajasthan.</p>
-          <Link href="/hotel-policies" className="hover:text-sand">Hotel Policies</Link>
+          <nav aria-label="Policies" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+            {legalLinks.map((l) => <Link key={l.href} href={l.href} className="hover:text-sand">{l.label}</Link>)}
+          </nav>
         </div>
       </div>
     </footer>
