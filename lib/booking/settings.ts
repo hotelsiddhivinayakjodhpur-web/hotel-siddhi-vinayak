@@ -19,13 +19,6 @@ export const CHECK_OUT_TIME = "11:00:00";
 export const MAX_ROOMS = 5;
 export const MAX_NIGHTS = 30;
 
-/**
- * Whether Stayflexi's priceMap is for the whole stay or one night. The docs do
- * not say. Until a real two-night search settles it this stays null, and
- * `problems()` keeps real bookings switched off.
- */
-export const PRICE_BASIS: "stay" | "night" | null = null;
-
 const env = (name: string) => process.env[name]?.trim() || "";
 
 export const keys = {
@@ -60,7 +53,6 @@ export function problems(mode: Mode = requestedMode()): string[] {
   // on a preview would charge real cards.
   const prefix = mode === "live" ? "rzp_live_" : "rzp_test_";
   if (env("RAZORPAY_KEY_ID") && !env("RAZORPAY_KEY_ID").startsWith(prefix)) out.push(`RAZORPAY_KEY_ID (must start with ${prefix})`);
-  if (PRICE_BASIS === null) out.push("PRICE_BASIS (not verified with a real search)");
   return out;
 }
 

@@ -7,7 +7,7 @@ import { Loader2 } from "lucide-react";
 import { callLink, site, stayflexiLink, whatsappLink } from "@/lib/config";
 import { GA_EVENTS, trackEvent } from "@/lib/analytics";
 import { addDays, freeUntil, hoursToCheckin, inr, niceDate, nightsOf, payNow, policyFor } from "@/lib/booking/rules";
-import type { Offer, Stay } from "@/lib/booking/stayflexi";
+import type { Blocked, Offer, Search, Stay } from "@/lib/booking/stayflexi";
 import BookingHeader, { TestBanner } from "./BookingHeader";
 
 type Option = "advance" | "full";
@@ -15,7 +15,7 @@ type Props = {
   mode: string; today: string; start: { checkin: string; checkout: string }; maxRooms: number;
   checkInTime: string; photos: { name: string; image: string; bed: string; size: string }[];
 };
-type Result = { stay: Stay; offers: Offer[]; sample: boolean };
+type Result = Search & { stay: Stay };
 type Guest = { firstName: string; lastName: string; email: string; phone: string; requests: string };
 type CheckoutReply = { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string };
 type Checkout = { open: () => void };
@@ -55,14 +55,41 @@ function Help() {
   );
 }
 
+/** A room that cannot be booked for these dates: greyed out, with no button to press. */
+function BlockedRoom({ room, asked, photo }: { room: Blocked; asked: number; photo?: Props["photos"][number] }) {
+  const label = room.reason === "sold_out" ? "Sold out" : room.reason === "too_few" ? `Only ${plural(room.available, "room")} left` : `Fits ${plural(room.sleeps, "adult")}`;
+  const why = {
+    sold_out: "This room is fully booked for your dates.",
+    too_few: `You asked for ${plural(asked, "room")}. Choose fewer rooms to book this one.`,
+    too_small: "Choose fewer adults per room to book this one.",
+  }[room.reason];
+  return (
+    <li className="cursor-not-allowed overflow-hidden rounded-2xl border border-ink/10 bg-ink/5 md:grid md:grid-cols-[280px_1fr]">
+      {photo && (
+        <div className="relative aspect-[16/7] md:aspect-auto md:min-h-36">
+          <Image src={photo.image} alt={photo.name} fill sizes="(min-width:768px) 280px, 100vw" className="object-cover opacity-50 grayscale" />
+        </div>
+      )}
+      <div className="p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <h3 className="font-serif text-2xl text-ink/70">{room.roomName}</h3>
+          <span className={`rounded-full px-3 py-1 text-sm font-semibold ${room.reason === "sold_out" ? "bg-red-800 text-white" : "bg-ink/15 text-ink"}`}>{label}</span>
+        </div>
+        <p className="mt-2 text-ink/75">{why}</p>
+      </div>
+    </li>
+  );
+}
+
 export default function BookingFlow({ mode, today, start, maxRooms, checkInTime, photos }: Props) {
   const router = useRouter();
   const [form, setForm] = useState<Stay>({ ...start, rooms: 1, adults: 2 });
   const [result, setResult] = useState<Result | null>(null);
   const [offer, setOffer] = useState<Offer | null>(null);
-  const [busy, setBusy] = useState<"" | "search" | "pay" | "confirm">("");
+  const [busy, setBusy] = useState<"" | "search" | "check" | "pay" | "confirm">("");
   const [error, setError] = useState("");
   const [down, setDown] = useState(false);
+  const [checking, setChecking] = useState("");
   const [guest, setGuest] = useState<Guest>({ firstName: "", lastName: "", email: "", phone: "", requests: "" });
   const [option, setOption] = useState<Option>("advance");
   const [consent, setConsent] = useState(false);
@@ -86,13 +113,48 @@ export default function BookingFlow({ mode, today, start, maxRooms, checkInTime,
         if (data.error && data.error !== "unavailable" && data.error !== "off") setError(data.error);
         else setDown(true);
       } else {
-        setResult({ stay: form, offers: data.offers, sample: data.sample });
+        setResult({ stay: form, offers: data.offers, blocked: data.blocked, sample: data.sample });
         show();
       }
     } catch {
       setResult(null); setDown(true);
     }
     setBusy("");
+  }
+
+  const soldOut = (stay: Stay, now: Search, roomName: string) => {
+    setOffer(null);
+    setResult({ stay, offers: now.offers, blocked: now.blocked, sample: now.sample });
+    const typed = Object.values(guest).some(Boolean) ? " Your details are saved, so you will not need to type them again." : "";
+    setError(`${roomName} was just booked by someone else. ${now.offers.length ? "Please choose another room below." : "Please try other dates."}${typed}`);
+    show();
+  };
+
+  /** Ask Stayflexi again before opening the form, so nobody fills it in for a room that is gone. */
+  async function select(o: Offer) {
+    if (!result || busy) return;
+    const stay = result.stay;
+    setBusy("check"); setChecking(`${o.roomTypeId}:${o.ratePlanId}`); setError(""); setDown(false);
+    try {
+      const res = await fetch(`/api/booking/search?${new URLSearchParams(Object.entries(stay).map(([k, v]) => [k, String(v)]))}`);
+      const data = await res.json();
+      if (!res.ok) {
+        if (data.error && data.error !== "unavailable" && data.error !== "off") setError(data.error);
+        else setDown(true);
+      } else {
+        const fresh = (data as Search).offers.find((x) => x.roomTypeId === o.roomTypeId && x.ratePlanId === o.ratePlanId);
+        if (!fresh) soldOut(stay, data, o.roomName);
+        else {
+          setResult({ stay, offers: data.offers, blocked: data.blocked, sample: data.sample });
+          setOffer(fresh);
+          if (fresh.total !== o.total) setError(`The price has changed to ${inr(fresh.total)}. Please check it and continue if you agree.`);
+          show();
+        }
+      }
+    } catch {
+      setDown(true);
+    }
+    setBusy(""); setChecking("");
   }
 
   async function finish(body: Record<string, string>) {
@@ -135,10 +197,7 @@ export default function BookingFlow({ mode, today, start, maxRooms, checkInTime,
           setOffer(data.offer);
           setError(`The price has changed to ${inr(data.offer.total)}. Please check it and continue if you agree.`);
         } else if (data.error === "sold_out") {
-          setOffer(null);
-          setResult({ ...result, offers: result.offers.filter((o) => o.roomTypeId !== offer.roomTypeId) });
-          setError("That room was just booked by someone else. Please choose another room or date.");
-          show();
+          soldOut(result.stay, data, offer.roomName);
         } else if (data.error && data.error !== "unavailable" && data.error !== "off") setError(data.error);
         else setDown(true);
         return;
@@ -161,6 +220,7 @@ export default function BookingFlow({ mode, today, start, maxRooms, checkInTime,
   }
 
   const groups = result ? [...new Set(result.offers.map((o) => o.roomTypeId))].map((id) => result.offers.filter((o) => o.roomTypeId === id)) : [];
+  const blocked = result?.blocked ?? [];
   const nights = result ? nightsOf(result.stay.checkin, result.stay.checkout) : 0;
   const policy = policyFor(result?.stay.checkin ?? form.checkin);
   const canCancelFree = !!result && hoursToCheckin(result.stay.checkin, checkInTime, Date.now()) >= policy.freeHours;
@@ -226,7 +286,7 @@ export default function BookingFlow({ mode, today, start, maxRooms, checkInTime,
 
         {result && !offer && (
           <div ref={resultsRef} tabIndex={-1} className="outline-none">
-            <h2 className="font-serif text-3xl text-ink">{groups.length ? "Available rooms" : "No rooms for these dates"}</h2>
+            <h2 className="font-serif text-3xl text-ink">{groups.length ? "Available rooms" : "No rooms free for these dates"}</h2>
             <p className="mt-2 text-ink/75">{niceDate(result.stay.checkin)} to {niceDate(result.stay.checkout)}, {plural(nights, "night")}, {plural(result.stay.rooms, "room")}, {plural(result.stay.adults, "adult")} per room</p>
             {!!groups.length && <p className="mt-2 font-semibold text-ink">{cancelNote}</p>}
             {!groups.length && <p className="mt-4 max-w-xl text-ink/80">Try other dates, fewer rooms or fewer adults per room. For help, <Help /></p>}
@@ -241,9 +301,14 @@ export default function BookingFlow({ mode, today, start, maxRooms, checkInTime,
                       </div>
                     )}
                     <div className="p-5 sm:p-6">
-                      <h3 className="font-serif text-2xl text-ink">{g[0].roomName}</h3>
+                      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                        <h3 className="font-serif text-2xl text-ink">{g[0].roomName}</h3>
+                        <span className={`rounded-full px-3 py-1 text-sm font-semibold ${g[0].available <= 3 ? "bg-gold-light text-ink" : "bg-emerald-100 text-emerald-900"}`}>
+                          {g[0].available <= 3 ? `Only ${plural(g[0].available, "room")} left` : "Available"}
+                        </span>
+                      </div>
                       <p className="mt-1 text-sm text-ink/70">
-                        {photo && `${photo.bed}, ${photo.size}`}{g[0].available <= 3 && <span className="font-semibold text-gold-dark">{photo && ". "}{plural(g[0].available, "room")} left</span>}
+                        {photo && `${photo.bed}, ${photo.size}`}
                       </p>
                       <ul className="mt-3 divide-y divide-ink/10">
                         {g.map((o) => (
@@ -257,7 +322,9 @@ export default function BookingFlow({ mode, today, start, maxRooms, checkInTime,
                                 <span className="text-xl font-bold tabular-nums">{inr(o.total)}</span>
                                 <span className="block text-sm text-ink/70">Total with tax</span>
                               </p>
-                              <button type="button" aria-label={`Select ${o.roomName}, ${planLabel(o.planName)}, ${inr(o.total)}`} onClick={() => { setOffer(o); setError(""); show(); }} className="btn-gold rounded-full px-6 py-3 font-semibold">Select</button>
+                              <button type="button" aria-label={`Select ${o.roomName}, ${planLabel(o.planName)}, ${inr(o.total)}`} onClick={() => select(o)} disabled={!!busy} className="btn-gold min-w-28 rounded-full px-6 py-3 font-semibold disabled:opacity-70">
+                                {checking === `${o.roomTypeId}:${o.ratePlanId}` ? "Checking" : "Select"}
+                              </button>
                             </div>
                           </li>
                         ))}
@@ -266,6 +333,7 @@ export default function BookingFlow({ mode, today, start, maxRooms, checkInTime,
                   </li>
                 );
               })}
+              {blocked.map((b) => <BlockedRoom key={b.roomTypeId} room={b} asked={result.stay.rooms} photo={photos.find((p) => kind(p.name) === kind(b.roomName))} />)}
             </ul>
           </div>
         )}

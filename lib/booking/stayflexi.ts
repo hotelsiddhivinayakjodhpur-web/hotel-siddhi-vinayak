@@ -1,6 +1,7 @@
 import "server-only";
 import { STAYFLEXI_HOTEL_ID, DIRECT_OFFER } from "@/lib/config";
-import { CHECK_IN_TIME, CHECK_OUT_TIME, PRICE_BASIS, bookingMode, keys } from "./settings";
+import { rooms as siteRooms } from "@/lib/data";
+import { CHECK_IN_TIME, CHECK_OUT_TIME, bookingMode, keys } from "./settings";
 import { ddmmyyyy, nightsOf, toPaise } from "./rules";
 
 const BE = "https://api.stayflexi.com/core/api/v1/beservice";
@@ -40,53 +41,88 @@ export type Stay = { checkin: string; checkout: string; rooms: number; adults: n
 export type Offer = {
   roomTypeId: string; roomName: string; ratePlanId: string; planName: string;
   available: number; original: number; price: number; tax: number; total: number; promo: string;
+  /** Stayflexi's own name and time slot, which the booking must repeat. */
+  slot: { name: string; checkIn: string; checkOut: string; checkInPretty: string; checkOutPretty: string };
 };
 
-function parseOffers(body: Json, stay: Stay, promo: string): Offer[] {
-  const factor = PRICE_BASIS === "night" ? nightsOf(stay.checkin, stay.checkout) : 1;
-  const out: Offer[] = [];
+/** A room the guest can see but not choose, and why. */
+export type Blocked = { roomTypeId: string; roomName: string; available: number; reason: "sold_out" | "too_few" | "too_small"; sleeps: number };
+export type Search = { offers: Offer[]; blocked: Blocked[]; sample: boolean };
+
+const PLANS = ["EP", "CP", "MAP", "AP"];
+const KINDS = ["family", "triple", "super", "deluxe"];
+const kindOf = (name: string) => KINDS.find((k) => name.toLowerCase().includes(k));
+const siteName = (name: string) => siteRooms.find((r) => kindOf(r.name) === kindOf(name))?.name ?? name.trim();
+
+/**
+ * Read a search reply. Prices cover the whole stay and one room, and the tax is
+ * already worked out on the discounted price (checked on real replies, 1 Jan 2027).
+ */
+export function parseSearch(body: Json, stay: Stay, promo: string): Omit<Search, "sample"> {
+  const offers: Offer[] = [];
+  const blocked: Blocked[] = [];
   for (const t of Object.values(obj(body.roomTypeMap)).map(obj)) {
-    // Extra hotel fees are not priced here yet. Hide the room rather than undercharge.
-    if (list(t.bookingFeeDetails).some((f) => num(f.fee_value) !== 0)) continue;
-    const combo = list(t.combos)[0];
-    const available = num(combo?.availableRooms);
-    if (!combo || !(available >= stay.rooms)) continue;
+    // Only the room types the website describes, and none the hotel has hidden.
+    if (t.hidden === "yes" || !kindOf(String(t.roomTypeName))) continue;
+    // Extra hotel fees are not priced here. Hide the room rather than undercharge.
+    if (num(t.bookingFee) > 0 || list(t.bookingFeeDetails).some((f) => num(f.fee_value) !== 0)) continue;
+    const id = String(t.roomTypeId);
+    const roomName = siteName(String(t.roomTypeName));
+    const sleeps = num(t.maxOccupancy);
+    // The same room is also listed with a dearer early slot. Take the shortest, normal one.
+    const combo = list(t.combos).sort((a, b) => num(a.hoursDifference) - num(b.hoursDifference))[0];
+    const count = num(combo?.availableRooms);
+    const available = count > 0 ? count : 0;
+    const block = (reason: Blocked["reason"]) => blocked.push({ roomTypeId: id, roomName, available, reason, sleeps });
+    if (!available) { block("sold_out"); continue; }
+    if (sleeps < stay.adults) { block("too_small"); continue; }
+    if (available < stay.rooms) { block("too_few"); continue; }
+    const before = offers.length;
     for (const r of list(combo.rates)) {
+      const planName = String(r.ratePlanName ?? "").trim().toUpperCase();
+      // Other plans carry their own cancellation terms, which differ from the website's.
+      if (!PLANS.includes(planName) || r.otaOnly === "ON") continue;
       const k = String(stay.adults);
-      const list_ = num(obj(r.priceMap)[k]);
+      const normal = num(obj(r.priceMap)[k]);
       const discounted = num(obj(r.promoPriceMap)[k]);
-      const usePromo = !!promo && discounted > 0 && discounted < list_;
-      const price = usePromo ? discounted : list_;
+      const usePromo = !!promo && discounted > 0 && discounted < normal;
+      const price = usePromo ? discounted : normal;
       const tax = num(obj(r.taxes)[k]);
       // A missing or odd number means we misread the reply. Never guess a price.
       if (!(price > 0) || !(tax >= 0) || tax > price * 0.3) continue;
-      const many = (v: number) => toPaise(v * factor) * stay.rooms;
-      out.push({
-        roomTypeId: String(t.roomTypeId), roomName: String(t.roomTypeName),
-        ratePlanId: String(r.ratePlanId), planName: String(r.ratePlanName ?? ""),
-        available, original: many(list_), price: many(price), tax: many(tax),
+      const many = (v: number) => toPaise(v) * stay.rooms;
+      offers.push({
+        roomTypeId: id, roomName, ratePlanId: String(r.ratePlanId), planName,
+        available, original: many(normal), price: many(price), tax: many(tax),
         total: many(price) + many(tax), promo: usePromo ? promo : "",
+        slot: {
+          name: String(t.roomTypeName), checkIn: String(combo.checkIn), checkOut: String(combo.checkOut),
+          checkInPretty: String(combo.checkInPretty), checkOutPretty: String(combo.checkOutPretty),
+        },
       });
     }
+    if (offers.length === before) block("sold_out"); // rooms exist but nothing is on sale
   }
-  return out.sort((a, b) => a.total - b.total);
+  return { offers: offers.sort((a, b) => a.total - b.total), blocked };
 }
 
 /** Made-up round numbers, shown only in demo and always labelled as samples. */
-function sampleOffers(stay: Stay): Offer[] {
+function sampleOffers(stay: Stay): Search {
   const n = nightsOf(stay.checkin, stay.checkout) * stay.rooms;
   const types: [string, string, number, number][] = [
     ["S1", "Deluxe Room", 1000, 2], ["S2", "Super Deluxe Room", 2000, 2],
     ["S3", "Triple Deluxe Room", 3000, 3], ["S4", "Family Four Bed Room", 4000, 4],
   ];
-  return types.filter(([, , , max]) => stay.adults <= max).flatMap(([id, name, base]) =>
+  const offers = types.filter(([, , , max]) => stay.adults <= max).flatMap(([id, name, base]) =>
     [["EP", 0], ["CP", 200]].map(([plan, extra]) => {
       const original = toPaise((base + Number(extra)) * n);
       const price = Math.round(original * (1 - DIRECT_OFFER.percent / 100));
       const tax = Math.round(price * 0.05);
-      return { roomTypeId: id, roomName: name, ratePlanId: String(plan), planName: String(plan), available: 3, original, price, tax, total: price + tax, promo: DIRECT_OFFER.code };
+      return { roomTypeId: id, roomName: name, ratePlanId: String(plan), planName: String(plan), available: 3, original, price, tax, total: price + tax, promo: DIRECT_OFFER.code,
+        slot: { name, checkIn: "", checkOut: "", checkInPretty: "", checkOutPretty: "" } };
     }),
   );
+  return { offers, blocked: [], sample: true };
 }
 
 export async function searchRaw(stay: Pick<Stay, "checkin" | "checkout">, promo = "") {
@@ -101,29 +137,29 @@ export async function searchRaw(stay: Pick<Stay, "checkin" | "checkout">, promo 
 }
 
 /** Live offers, with the direct-booking code applied when Stayflexi accepts it. */
-export async function searchOffers(stay: Stay): Promise<{ offers: Offer[]; sample: boolean }> {
+export async function searchOffers(stay: Stay): Promise<Search> {
   const demo = bookingMode() === "demo";
   if (!keys.stayflexi()) {
     if (!demo) throw new Error("no Stayflexi key");
-    return { offers: sampleOffers(stay), sample: true };
+    return sampleOffers(stay);
   }
   try {
     return await realOffers(stay);
   } catch (e) {
     if (!demo) throw e;
     console.error(JSON.stringify({ scope: "booking", event: "demo_sample_prices", error: safeError(e) }));
-    return { offers: sampleOffers(stay), sample: true };
+    return sampleOffers(stay);
   }
 }
 
-async function realOffers(stay: Stay): Promise<{ offers: Offer[]; sample: boolean }> {
+async function realOffers(stay: Stay): Promise<Search> {
   // An invalid code returns an empty reply, so ask without it at the same time.
   const [promo, plain] = await Promise.all([searchRaw(stay, DIRECT_OFFER.code).catch(() => null), searchRaw(stay)]);
   if (promo?.http === 200 && Object.keys(obj(promo.body.roomTypeMap)).length) {
-    return { offers: parseOffers(promo.body, stay, DIRECT_OFFER.code), sample: false };
+    return { ...parseSearch(promo.body, stay, DIRECT_OFFER.code), sample: false };
   }
   if (plain.http !== 200 || !("roomTypeMap" in plain.body)) throw new Error(`Stayflexi search failed (${plain.http})`);
-  return { offers: parseOffers(plain.body, stay, ""), sample: false };
+  return { ...parseSearch(plain.body, stay, ""), sample: false };
 }
 
 export type Guest = { firstName: string; lastName: string; email: string; phone: string; requests: string };
@@ -131,11 +167,6 @@ export type Guest = { firstName: string; lastName: string; email: string; phone:
 /** Hold the rooms. Stayflexi confirms the booking when the payment is recorded. */
 export async function holdRooms(stay: Stay, offer: Offer, guest: Guest): Promise<string> {
   const amount = offer.total / 100;
-  const clock = (iso: string) => {
-    const [y, m, d] = iso.split("-");
-    const month = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(m) - 1];
-    return `${d}-${month}-${y} 11 AM`;
-  };
   const { http, body } = await call(`${BE}/perform-booking`, {
     method: "POST",
     body: JSON.stringify({
@@ -143,8 +174,8 @@ export async function holdRooms(stay: Stay, offer: Offer, guest: Guest): Promise
       bookingFees: 0,
       bookingSource: "STAYFLEXI_OD",
       bookingStatus: "CONFIRMED",
-      checkin: `${ddmmyyyy(stay.checkin)} ${CHECK_IN_TIME}`,
-      checkout: `${ddmmyyyy(stay.checkout)} ${CHECK_OUT_TIME}`,
+      checkin: offer.slot.checkIn,
+      checkout: offer.slot.checkOut,
       ctaId: "",
       customerDetails: {
         address: "", city: "", country: "", state: "", zipcode: "",
@@ -163,11 +194,11 @@ export async function holdRooms(stay: Stay, offer: Offer, guest: Guest): Promise
       requestToBook: false,
       roomStays: Array.from({ length: stay.rooms }, () => ({
         bookingFee: 0, bookingFeeArray: [], bookingFeeName: "",
-        comboCheckIn: clock(stay.checkin), comboCheckOut: clock(stay.checkout),
+        comboCheckIn: offer.slot.checkInPretty, comboCheckOut: offer.slot.checkOutPretty,
         numAdults: stay.adults, numChildren: 0, numChildren1: 0,
         promotionThere: !!offer.promo,
         ratePlanId: offer.ratePlanId, roomTaxesMap: {},
-        roomTypeId: offer.roomTypeId, roomTypeName: offer.roomName,
+        roomTypeId: offer.roomTypeId, roomTypeName: offer.slot.name,
       })),
       specialRequests: guest.requests,
     }),

@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { PAY_OPTIONS, bookingMode, keys, razorpayActive, type PayOption } from "@/lib/booking/settings";
 import { json, limited, parseStay } from "@/lib/booking/http";
 import { payNow, policyFor } from "@/lib/booking/rules";
-import { holdRooms, safeError, searchOffers, type Guest } from "@/lib/booking/stayflexi";
+import { holdRooms, safeError, searchOffers, type Guest, type Search } from "@/lib/booking/stayflexi";
 import { SRC, createOrder, demoOrder, type Notes } from "@/lib/booking/razorpay";
 
 /** Our own messages are safe to log. Anything else is reduced to its type. */
@@ -48,12 +48,23 @@ export async function POST(req: Request) {
   if (!PAY_OPTIONS.includes(option)) return json({ error: "Please choose how much to pay now." }, 422);
 
   try {
-    const { offers } = await searchOffers(stay);
-    const offer = offers.find((o) => o.roomTypeId === body.roomTypeId && o.ratePlanId === body.ratePlanId);
-    if (!offer) return json({ error: "sold_out" }, 409);
+    const pick = (s: Search) => s.offers.find((o) => o.roomTypeId === body.roomTypeId && o.ratePlanId === body.ratePlanId);
+    const found = await searchOffers(stay);
+    const offer = pick(found);
+    if (!offer) return json({ error: "sold_out", ...found }, 409);
     if (offer.total !== body.total) return json({ error: "price_changed", offer }, 409);
 
-    const bid = mode === "demo" ? `DEMO_${randomBytes(4).toString("hex").toUpperCase()}` : await holdRooms(stay, offer, guest as Guest);
+    let bid = `DEMO_${randomBytes(4).toString("hex").toUpperCase()}`;
+    if (mode !== "demo") {
+      try {
+        bid = await holdRooms(stay, offer, guest as Guest);
+      } catch (e) {
+        // Another guest may have taken the last room in this same second.
+        const now = await searchOffers(stay);
+        if (pick(now)) throw e;
+        return json({ error: "sold_out", ...now }, 409);
+      }
+    }
     const policy = policyFor(stay.checkin);
     const advance = payNow(offer.total, policy.advance);
     const amount = option === "full" ? offer.total : advance;
