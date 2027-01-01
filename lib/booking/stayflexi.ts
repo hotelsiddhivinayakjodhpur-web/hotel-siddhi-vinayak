@@ -11,6 +11,12 @@ const obj = (v: unknown): Json => (v && typeof v === "object" && !Array.isArray(
 const list = (v: unknown): Json[] => (Array.isArray(v) ? v.map(obj) : []);
 const num = (v: unknown) => (v === null || v === "" || v === undefined ? NaN : Number(v));
 
+/** Fetch errors can quote a bad header value, which would be the key. Log the type only. */
+export const safeError = (e: unknown) => {
+  const x = e as { name?: string; message?: string; cause?: { code?: string } };
+  return [x?.name ?? "Error", x?.cause?.code, /header/i.test(x?.message ?? "") ? "the key has characters that are not allowed" : ""].filter(Boolean).join(" ");
+};
+
 async function call(url: string, init: RequestInit = {}) {
   const res = await fetch(url, {
     ...init,
@@ -181,7 +187,7 @@ export async function recordPayment(p: { bookingId: string; paymentId: string; a
     if (http === 409 && code === "BOOKING_CANCELLED") return "cancelled";
     console.error(JSON.stringify({ scope: "booking", event: "record_unexpected", http, code, bookingId: p.bookingId }));
   } catch (e) {
-    console.error(JSON.stringify({ scope: "booking", event: "record_failed", error: String(e), bookingId: p.bookingId }));
+    console.error(JSON.stringify({ scope: "booking", event: "record_failed", error: safeError(e), bookingId: p.bookingId }));
   }
   return "unknown";
 }
