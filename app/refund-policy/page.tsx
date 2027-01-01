@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "Cancellation & Refund Policy",
-  description: "Free cancellation up to 72 hours before check-in at Hotel Siddhi Vinayak, Jodhpur. How late cancellations, no-shows and refunds work.",
+  description: "Advance payment, free cancellation periods, no-shows and refunds at Hotel Siddhi Vinayak, Jodhpur: 72 hours before check-in, or 15 days in December.",
   path: "/refund-policy",
 });
 
@@ -14,12 +14,22 @@ export default function RefundPolicyPage() {
       title="Cancellation & Refund Policy"
       path="/refund-policy"
       updated="1 January 2027"
-      intro="You can cancel free of charge up to 72 hours before check-in. This policy covers bookings made and paid for on this website. If you booked through a travel website, that website's cancellation policy applies."
+      intro="This policy covers bookings made and paid for on this website. If you booked through a travel website, that website's cancellation policy applies."
       sections={[
-        { title: "How much you get back", items: [
-          "72 hours or more before check-in (11:00 AM on your arrival date): everything you paid is refunded.",
-          "Less than 72 hours before check-in, or no-show: the first night's charge, including tax, is kept and the rest of what you paid is refunded.",
-          "If you paid an advance that is equal to or less than the first night's charge, the advance is not refunded in that case. We do not ask you for more.",
+        { title: "Check-in from January to November", items: [
+          "A 30% advance confirms your booking.",
+          "Cancel 72 hours or more before check-in: everything you paid is refunded, with no deduction.",
+          "Cancel later, or do not arrive: the 30% advance is not refunded.",
+        ] },
+        { title: "Check-in in December", items: [
+          "A 50% advance confirms your booking.",
+          "Cancel 15 days or more before check-in: everything you paid is refunded, with no deduction.",
+          "Cancel later, or do not arrive: the 50% advance is not refunded.",
+        ] },
+        { title: "Good to know", items: [
+          "Your check-in date decides which rule applies, also for stays that run into another month. Time is counted back from 11:00 AM on the check-in date.",
+          "If you book after the free cancellation period has passed, the advance is not refundable from the start. We show this before you pay.",
+          "If you paid the full amount and cancel late, only the advance share is kept. The rest is refunded.",
           "If we cannot confirm or honour your booking, everything you paid is refunded.",
         ] },
         { title: "How to cancel", items: [
