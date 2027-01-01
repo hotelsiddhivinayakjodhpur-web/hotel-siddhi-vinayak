@@ -102,10 +102,21 @@ export async function searchRaw(stay: Pick<Stay, "checkin" | "checkout">, promo 
 
 /** Live offers, with the direct-booking code applied when Stayflexi accepts it. */
 export async function searchOffers(stay: Stay): Promise<{ offers: Offer[]; sample: boolean }> {
+  const demo = bookingMode() === "demo";
   if (!keys.stayflexi()) {
-    if (bookingMode() !== "demo") throw new Error("no Stayflexi key");
+    if (!demo) throw new Error("no Stayflexi key");
     return { offers: sampleOffers(stay), sample: true };
   }
+  try {
+    return await realOffers(stay);
+  } catch (e) {
+    if (!demo) throw e;
+    console.error(JSON.stringify({ scope: "booking", event: "demo_sample_prices", error: safeError(e) }));
+    return { offers: sampleOffers(stay), sample: true };
+  }
+}
+
+async function realOffers(stay: Stay): Promise<{ offers: Offer[]; sample: boolean }> {
   // An invalid code returns an empty reply, so ask without it at the same time.
   const [promo, plain] = await Promise.all([searchRaw(stay, DIRECT_OFFER.code).catch(() => null), searchRaw(stay)]);
   if (promo?.http === 200 && Object.keys(obj(promo.body.roomTypeMap)).length) {

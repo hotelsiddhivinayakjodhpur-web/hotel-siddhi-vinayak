@@ -1,9 +1,14 @@
+"use client";
+import { usePathname } from "next/navigation";
 import { Phone, MessageCircle } from "lucide-react";
-import { whatsappLink, callLink, bookingLinkProps, DIRECT_OFFER } from "@/lib/config";
+import { whatsappLink, callLink, bookingLinkProps, DIRECT_BOOKING, DIRECT_OFFER } from "@/lib/config";
 
 // Mobile bottom bar: Call · WhatsApp as quiet icons, Book Direct as the clear
 // primary action. Respects the home-indicator safe area.
 export default function StickyMobileBar() {
+  // The booking page has its own buttons, which this bar would cover.
+  const path = usePathname();
+  if (DIRECT_BOOKING && path.startsWith("/booking") && path !== "/booking-inquiry") return null;
   return (
     <nav
       aria-label="Quick booking actions"
