@@ -103,6 +103,11 @@ export function parseSearch(body: Json, stay: Stay, promo: string): Omit<Search,
     }
     if (offers.length === before) block("sold_out"); // rooms exist but nothing is on sale
   }
+  // Stayflexi leaves a room type out of its reply once it is sold out or closed for the dates.
+  const seen = new Set([...offers, ...blocked].map((r) => r.roomName));
+  for (const r of siteRooms) {
+    if (!seen.has(r.name)) blocked.push({ roomTypeId: r.slug, roomName: r.name, available: 0, reason: "sold_out", sleeps: 0 });
+  }
   return { offers: offers.sort((a, b) => a.total - b.total), blocked };
 }
 
