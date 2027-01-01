@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Hotel Policies",
   description:
-    "Hotel Siddhi Vinayak, Jodhpur — official guest policies: ID requirements, check-in/check-out (11:00 AM), early check-in, payment, free cancellation up to 72 hours, house rules and jurisdiction.",
+    "Hotel Siddhi Vinayak, Jodhpur — official guest policies: ID requirements, check-in/check-out (11:00 AM), early check-in, payment, advance and cancellation rules, house rules and jurisdiction.",
   path: "/hotel-policies",
 });
 
@@ -39,8 +39,9 @@ const groups = [
     icon: CreditCard,
     title: "Payment & Cancellation",
     items: [
-      "100% advance payment is required at check-in.",
-      "Free cancellation is available up to 72 hours before check-in.",
+      "Any remaining balance is payable in full at check-in.",
+      "January to November: a 30% advance confirms a website booking. Cancel free up to 72 hours before check-in. After that, the advance is non-refundable.",
+      "December: a 50% advance confirms a website booking. Cancel free up to 15 days before check-in. After that, the advance is non-refundable.",
     ],
   },
   {
