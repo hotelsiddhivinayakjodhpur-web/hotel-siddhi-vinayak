@@ -5,6 +5,7 @@ import { CHECK_IN_TIME, CHECK_OUT_TIME, bookingMode, keys } from "./settings";
 import { ddmmyyyy, nightsOf, toPaise } from "./rules";
 
 const BE = "https://api.stayflexi.com/core/api/v1/beservice";
+const CM = "https://api.stayflexi.com/core/apiv1/cmservice";
 const PAYMENTS = "https://api.stayflexi.com/api/v2/payments/recordExternalPayment/";
 
 type Json = Record<string, unknown>;
@@ -24,7 +25,7 @@ export const safeError = (e: unknown) => {
 async function call(url: string, init: RequestInit = {}) {
   const res = await fetch(url, {
     ...init,
-    headers: { "X-SF-API-KEY": keys.stayflexi(), ...(init.body ? { "Content-Type": "application/json" } : {}) },
+    headers: { "X-SF-API-KEY": keys.stayflexi(), ...(init.body ? { "Content-Type": "application/json" } : {}), ...(init.headers as Record<string, string>) },
     cache: "no-store",
     signal: AbortSignal.timeout(20_000),
   });
@@ -270,11 +271,16 @@ export async function bookingState(bookingId: string): Promise<BookingState> {
 }
 
 /**
- * Really cancels the booking (Stayflexi uses GET for this). Does not refund.
+ * Really cancels the booking. Does not refund.
+ * Uses the Channel Manager call: the Booking Engine one (/bookingcancellation) refuses a
+ * Developers key with "Please specify the correct api key" (seen 2 Jan 2027).
  * True only once Stayflexi itself shows the booking as gone, because money is returned after this.
  */
 export async function cancelBooking(bookingId: string): Promise<boolean> {
-  const { http, body, text } = await call(`${BE}/bookingcancellation?${new URLSearchParams({ bookingId })}`);
+  const { http, body, text } = await call(
+    `${CM}/cancel/?${new URLSearchParams({ pmsId: keys.pmsId(), hotelId: STAYFLEXI_HOTEL_ID })}`,
+    { method: "POST", headers: { "Content-Type": "text/plain" }, body: bookingId },
+  );
   if (refused(http, body)) {
     console.error(JSON.stringify({ scope: "booking", event: "cancel_refused", http, reply: text.slice(0, 400), bookingId }));
     return false;
@@ -289,10 +295,9 @@ export async function cancelBooking(bookingId: string): Promise<boolean> {
 
 /** Read-only: does Stayflexi accept this key and PMS ID together, and is the hotel linked to them? */
 export async function keyCheck() {
-  const cm = "https://api.stayflexi.com/core/apiv1/cmservice";
   const [all, one] = await Promise.all([
-    call(`${cm}/hotels/?${new URLSearchParams({ pmsId: keys.pmsId() })}`),
-    call(`${cm}/gethoteldetail/?${new URLSearchParams({ pmsId: keys.pmsId(), hotelId: STAYFLEXI_HOTEL_ID })}`),
+    call(`${CM}/hotels/?${new URLSearchParams({ pmsId: keys.pmsId() })}`),
+    call(`${CM}/gethoteldetail/?${new URLSearchParams({ pmsId: keys.pmsId(), hotelId: STAYFLEXI_HOTEL_ID })}`),
   ]);
   const hotels = list(all.body.allHotels);
   return {
