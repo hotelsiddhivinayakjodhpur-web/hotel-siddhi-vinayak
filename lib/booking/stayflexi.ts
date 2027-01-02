@@ -255,8 +255,6 @@ export async function recordPayment(p: { bookingId: string; paymentId: string; a
 
 export type BookingState = "active" | "cancelled" | "missing" | "unknown";
 
-export const bookingRaw = (bookingId: string) => call(`${BE}/bookinginfo?${new URLSearchParams({ bookingId })}`);
-
 export async function bookingState(bookingId: string): Promise<BookingState> {
   try {
     const { http, body } = await call(`${BE}/bookinginfo?${new URLSearchParams({ bookingId })}`);
