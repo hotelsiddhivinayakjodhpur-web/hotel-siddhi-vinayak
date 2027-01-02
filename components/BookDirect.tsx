@@ -1,6 +1,6 @@
 import { Phone, MessageCircle, BadgeIndianRupee, ShieldCheck, CalendarCheck } from "lucide-react";
 import SectionTitle from "@/components/SectionTitle";
-import { whatsappLink, callLink, bookingLink, BOOKING_TAGLINE, BOOKING_SECURE } from "@/lib/config";
+import { whatsappLink, callLink, bookingLinkProps, BOOKING_TAGLINE, BOOKING_SECURE } from "@/lib/config";
 
 // "Book Direct" trust section: shows the hotel is on every major OTA (credibility)
 // while steering to commission-free direct booking via Call / WhatsApp.
@@ -32,7 +32,7 @@ export default function BookDirect() {
 
         {/* Primary direct CTAs */}
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a href={bookingLink} target="_blank" rel="noopener noreferrer"
+          <a {...bookingLinkProps}
             className="btn-gold inline-flex items-center gap-2 rounded-full px-8 py-3.5 font-semibold">
             <CalendarCheck size={18} /> Check Availability &amp; Book
           </a>

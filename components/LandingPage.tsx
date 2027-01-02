@@ -5,7 +5,7 @@ import { CalendarCheck, MessageCircle, Phone, MapPin, Check, ArrowRight, Users }
 import PageHero from "@/components/PageHero";
 import SectionTitle from "@/components/SectionTitle";
 import { BreadcrumbSchema, FaqListSchema } from "@/components/Schema";
-import { bookingLink, whatsappLink, callLink, site, BOOKING_SECURE } from "@/lib/config";
+import { bookingLinkProps, whatsappLink, callLink, site, BOOKING_SECURE } from "@/lib/config";
 import { rooms } from "@/lib/data";
 import { roomCover } from "@/lib/photos";
 import { landings, type Landing } from "@/lib/landing";
@@ -47,7 +47,7 @@ export default function LandingPage({ l }: { l: Landing }) {
           <aside className="rounded-2xl bg-sand/60 p-6 shadow-sm">
             <p className="font-serif text-2xl text-ink">Book direct</p>
             <p className="mt-1 text-sm text-ink/60">Live rates · instant confirmation · no OTA commission</p>
-            <a href={bookingLink} target="_blank" rel="noopener noreferrer" className="btn-gold mt-5 flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold">
+            <a {...bookingLinkProps} className="btn-gold mt-5 flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold">
               <CalendarCheck size={18} /> Check availability
             </a>
             <p className="mt-2 text-center text-[11px] text-ink/45">{BOOKING_SECURE}</p>
@@ -156,7 +156,7 @@ export default function LandingPage({ l }: { l: Landing }) {
         <div className="mx-auto max-w-4xl px-6 text-center">
           <p className="font-serif text-3xl">{l.ctaLine}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href={bookingLink} target="_blank" rel="noopener noreferrer" className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold">
+            <a {...bookingLinkProps} className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold">
               <CalendarCheck size={18} /> Check availability
             </a>
             <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-medium text-white">

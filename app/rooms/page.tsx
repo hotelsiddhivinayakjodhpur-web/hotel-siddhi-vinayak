@@ -55,8 +55,7 @@ export default function RoomsPage() {
                     ))}
                   </ul>
                   <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <a href={bookingLink}
-                      aria-label={`Book the ${r.name} now — real-time availability`}
+                    <a href={bookingLink} aria-label={`Book the ${r.name} now — real-time availability`}
                       className="btn-gold inline-flex items-center gap-2 rounded-full px-5 py-3 font-semibold">
                       <CalendarCheck size={17} /> Book Now
                     </a>

@@ -103,10 +103,16 @@ export const callLink = `tel:+${site.phoneRaw}`;
 // and is responsive across desktop + mobile. Every "Book Now" CTA opens it in a
 // new tab.
 export const STAYFLEXI_HOTEL_ID = "29355";
-export const bookingLink = `https://bookingengine.stayflexi.com/?hotel_id=${STAYFLEXI_HOTEL_ID}`;
+export const stayflexiLink = `https://bookingengine.stayflexi.com/?hotel_id=${STAYFLEXI_HOTEL_ID}`;
+// With direct booking on, every "Book" button opens our own page in the same tab.
+export const DIRECT_BOOKING = process.env.NEXT_PUBLIC_DIRECT_BOOKING === "1";
+export const bookingLink = DIRECT_BOOKING ? "/booking" : stayflexiLink;
+export const bookingLinkProps = DIRECT_BOOKING
+  ? { href: bookingLink }
+  : { href: bookingLink, target: "_blank", rel: "noopener noreferrer" };
 // Short reassurance lines shown beside booking CTAs.
 export const BOOKING_TAGLINE = "Real-time rates & availability";
-export const BOOKING_SECURE = "Secure booking powered by Stayflexi";
+export const BOOKING_SECURE = DIRECT_BOOKING ? "Secure payment by Razorpay" : "Secure booking powered by Stayflexi";
 
 // Rates are not published — every room shows this until prices are finalized.
 export const RATE_LABEL = "Contact for Best Available Rate";

@@ -20,7 +20,7 @@ import type { BookingInquiry } from "./types";
 import { site } from "@/lib/config";
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
-const HOTEL_INBOX = "hotelsiddhivinayakjodhpur@gmail.com";
+export const HOTEL_INBOX = "hotelsiddhivinayakjodhpur@gmail.com";
 
 /** Set RESEND_FROM to an address on a domain verified in Resend. */
 const FROM = process.env.RESEND_FROM || "Hotel Siddhi Vinayak <onboarding@resend.dev>";
@@ -31,7 +31,7 @@ const GOLD = "#C9A227";
 const INK = "#1A1410";
 const SAND = "#F5EFE6";
 
-const esc = (v: unknown): string =>
+export const esc = (v: unknown): string =>
   String(v ?? "")
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -59,13 +59,13 @@ const fmtDateTime = (iso?: string): string => {
 const inr = (n: number): string => `₹${Math.round(n).toLocaleString("en-IN")}`;
 
 /** One label/value row. */
-const row = (label: string, value: string): string => `
+export const row = (label: string, value: string): string => `
   <tr>
     <td style="padding:9px 14px;border-bottom:1px solid #ece5d8;color:#6b6154;font-size:13px;width:44%;">${esc(label)}</td>
     <td style="padding:9px 14px;border-bottom:1px solid #ece5d8;color:${INK};font-size:14px;font-weight:600;">${value}</td>
   </tr>`;
 
-const section = (title: string, rows: string): string => `
+export const section = (title: string, rows: string): string => `
   <tr><td style="padding:22px 22px 8px;">
     <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:${GOLD};font-weight:700;">${esc(title)}</div>
   </td></tr>
@@ -73,7 +73,7 @@ const section = (title: string, rows: string): string => `
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#fff;border:1px solid #ece5d8;border-radius:10px;overflow:hidden;">${rows}</table>
   </td></tr>`;
 
-const shell = (title: string, preheader: string, body: string): string => `<!doctype html>
+export const shell = (title: string, preheader: string, body: string): string => `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title></head>
 <body style="margin:0;padding:0;background:${SAND};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
@@ -247,7 +247,7 @@ export function renderGuestEmail(q: BookingInquiry): { subject: string; html: st
   };
 }
 
-async function send(to: string, subject: string, html: string, replyTo?: string): Promise<MailResult> {
+export async function send(to: string, subject: string, html: string, replyTo?: string): Promise<MailResult> {
   const key = process.env.RESEND_API_KEY;
   // No key configured → skip silently. The site must keep working regardless.
   if (!key) return { ok: false, skipped: true, error: "resend_not_configured" };

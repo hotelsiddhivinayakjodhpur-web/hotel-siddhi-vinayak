@@ -6,7 +6,7 @@ import InquiryForm from "@/components/InquiryForm";
 import MapEmbed from "@/components/MapEmbed";
 import Reviews from "@/components/Reviews";
 import { HotelSchema } from "@/components/Schema";
-import { site, whatsappLink, callLink, bookingLink } from "@/lib/config";
+import { site, whatsappLink, callLink, bookingLinkProps } from "@/lib/config";
 import { rooms } from "@/lib/data";
 import { attractionsData } from "@/lib/attractions";
 import { v2, roomCover } from "@/lib/photos";
@@ -67,7 +67,7 @@ export default function Home() {
             Twenty clean, air-conditioned rooms, a 24-hour front desk and a rooftop with Mehrangarh Fort on the skyline. Book direct for our best rate.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href={bookingLink} target="_blank" rel="noopener noreferrer" className="btn-brass inline-flex items-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold">
+            <a {...bookingLinkProps} className="btn-brass inline-flex items-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold">
               Check availability <ArrowUpRight size={17} />
             </a>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-outline-lux inline-flex items-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold">
@@ -169,7 +169,7 @@ export default function Home() {
                       <Link href={`/rooms/${r.slug}`} className="btn-ghost-dark inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">
                         View room <ArrowRight size={15} />
                       </Link>
-                      <a href={bookingLink} target="_blank" rel="noopener noreferrer" aria-label={`Book the ${r.name} — live rate`} className="btn-gold inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">
+                      <a {...bookingLinkProps} aria-label={`Book the ${r.name} — live rate`} className="btn-gold inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">
                         Live rate &amp; book <ArrowUpRight size={15} />
                       </a>
                     </div>
@@ -251,7 +251,7 @@ export default function Home() {
               <p className="eyebrow text-gold-dark">Book direct</p>
               <h2 className="mt-5 font-serif text-4xl text-ink sm:text-5xl">Skip the middleman. Talk to the hotel.</h2>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href={bookingLink} target="_blank" rel="noopener noreferrer" className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold">
+                <a {...bookingLinkProps} className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold">
                   Check availability <ArrowUpRight size={16} />
                 </a>
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-ghost-dark inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-semibold">

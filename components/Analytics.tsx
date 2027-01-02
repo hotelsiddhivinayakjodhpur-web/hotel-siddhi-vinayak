@@ -1,6 +1,7 @@
 "use client";
 import Script from "next/script";
 import { useEffect } from "react";
+import { bookingLink } from "@/lib/config";
 import { GA_EVENTS, trackEvent, pageCtx, domLocation } from "@/lib/analytics";
 
 // GA4 — Google Analytics 4 via gtag.js. The library loads after window load
@@ -30,7 +31,7 @@ export default function Analytics() {
       const href = a.getAttribute("href") || "";
       const text = (a.textContent || "").trim().toLowerCase().slice(0, 60);
 
-      if (/stayflexi\.com/i.test(href)) {
+      if (/stayflexi\.com/i.test(href) || href === bookingLink) {
         // Guest pressed Book Now → the Stayflexi engine opens in a new tab.
         const booking_source = domLocation(a);
         const ctx = pageCtx();
@@ -41,7 +42,8 @@ export default function Analytics() {
         trackEvent(GA_EVENTS.BOOK_NOW_LEGACY, { booking_source, link_url: href, ...ctx });
         // (3) Engine launched — the only client-observable "booking_started" for a
         //     direct-link engine is this click (the new tab we cannot instrument).
-        trackEvent(GA_EVENTS.BOOKING_STARTED, { booking_source, link_url: href, ...ctx });
+        //     On our own booking page, BookingFlow sends it when payment opens.
+        if (href !== "/booking") trackEvent(GA_EVENTS.BOOKING_STARTED, { booking_source, link_url: href, ...ctx });
       } else if (/^tel:/i.test(href)) {
         trackEvent(GA_EVENTS.PHONE_CLICK, { phone_number: href.replace(/^tel:/i, ""), link_url: href, ...pageCtx() });
       } else if (/wa\.me|api\.whatsapp|whatsapp/i.test(href)) {

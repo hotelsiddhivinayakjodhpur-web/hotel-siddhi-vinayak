@@ -80,7 +80,7 @@ export function HotelSchema() {
       name: "Book a room — real-time availability",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: bookingLink,
+        urlTemplate: new URL(bookingLink, site.url).href,
         inLanguage: "en",
         actionPlatform: [
           "https://schema.org/DesktopWebPlatform",

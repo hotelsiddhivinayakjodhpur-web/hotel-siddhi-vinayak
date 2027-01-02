@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone, MessageCircle, ArrowUpRight } from "lucide-react";
-import { site, callLink, bookingLink, whatsappLink } from "@/lib/config";
+import { site, callLink, bookingLinkProps, whatsappLink } from "@/lib/config";
 import SocialLinks from "@/components/SocialLinks";
 
 const primary = [
@@ -94,9 +94,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           <a
-            href={bookingLink}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...bookingLinkProps}
             className={`hidden items-center gap-1.5 rounded-full px-5 py-2.5 text-[14px] font-semibold sm:inline-flex ${solid ? "btn-gold" : "btn-brass"}`}
           >
             Book Direct <ArrowUpRight size={15} />
