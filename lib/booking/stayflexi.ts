@@ -32,7 +32,7 @@ async function call(url: string, init: RequestInit = {}) {
   } catch {
     /* an empty or non-JSON reply stays {} */
   }
-  return { http: res.status, body };
+  return { http: res.status, body, text };
 }
 
 export type Stay = { checkin: string; checkout: string; rooms: number; adults: number };
@@ -226,7 +226,7 @@ export type Recorded = "recorded" | "duplicate" | "gone" | "cancelled" | "unknow
 /** Put the payment on the folio, which also confirms the held booking. Safe to repeat. */
 export async function recordPayment(p: { bookingId: string; paymentId: string; amount: number; method: string }): Promise<Recorded> {
   try {
-    const { http, body } = await call(PAYMENTS, {
+    const { http, body, text } = await call(PAYMENTS, {
       method: "POST",
       body: JSON.stringify({
         amount: p.amount / 100, booking_id: p.bookingId, booking_source: "CUSTOM_BE", currency: "INR",
@@ -240,7 +240,7 @@ export async function recordPayment(p: { bookingId: string; paymentId: string; a
     // Only these two exact answers mean "no booking". A wrong URL can also be a 404.
     if (http === 404 && code === "BOOKING_NOT_FOUND") return "gone";
     if (http === 409 && code === "BOOKING_CANCELLED") return "cancelled";
-    console.error(JSON.stringify({ scope: "booking", event: "record_unexpected", http, code, message: String(obj(body.error).message ?? body.message ?? body.error ?? "").slice(0, 300), fields: Object.keys(body).slice(0, 12), bookingId: p.bookingId }));
+    console.error(JSON.stringify({ scope: "booking", event: "record_unexpected", http, code, reply: text.slice(0, 400), bookingId: p.bookingId }));
   } catch (e) {
     console.error(JSON.stringify({ scope: "booking", event: "record_failed", error: safeError(e), bookingId: p.bookingId }));
   }

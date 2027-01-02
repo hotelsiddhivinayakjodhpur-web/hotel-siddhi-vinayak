@@ -37,7 +37,7 @@ export async function GET(req: Request) {
       const cancelled = before === "cancelled" || (await cancelBooking(bid));
       return json({ bid, before, cancelled, after: await bookingState(bid), left: (await triple())?.available });
     }
-    return json({ bid, state: await bookingState(bid), raw: await bookingRaw(bid), left: (await triple())?.available });
+    return json({ bid, state: await bookingState(bid), raw: (await bookingRaw(bid)).body, left: (await triple())?.available });
   } catch (e) {
     return json({ error: e instanceof Error && /^(Stayflexi|Razorpay)/.test(e.message) ? e.message : safeError(e) }, 502);
   }
