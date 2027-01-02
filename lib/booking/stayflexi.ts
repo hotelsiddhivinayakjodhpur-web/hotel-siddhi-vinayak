@@ -240,7 +240,7 @@ export async function recordPayment(p: { bookingId: string; paymentId: string; a
     // Only these two exact answers mean "no booking". A wrong URL can also be a 404.
     if (http === 404 && code === "BOOKING_NOT_FOUND") return "gone";
     if (http === 409 && code === "BOOKING_CANCELLED") return "cancelled";
-    console.error(JSON.stringify({ scope: "booking", event: "record_unexpected", http, code, bookingId: p.bookingId }));
+    console.error(JSON.stringify({ scope: "booking", event: "record_unexpected", http, code, message: String(obj(body.error).message ?? body.message ?? body.error ?? "").slice(0, 300), fields: Object.keys(body).slice(0, 12), bookingId: p.bookingId }));
   } catch (e) {
     console.error(JSON.stringify({ scope: "booking", event: "record_failed", error: safeError(e), bookingId: p.bookingId }));
   }
