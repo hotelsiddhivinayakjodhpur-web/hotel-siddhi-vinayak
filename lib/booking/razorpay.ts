@@ -81,5 +81,16 @@ const hmac = (secret: string, text: string) => createHmac("sha256", secret).upda
 
 export const checkoutSignatureOk = (orderId: string, paymentId: string, signature: string) =>
   !!keys.razorpaySecret() && safeEqual(hmac(keys.razorpaySecret(), `${orderId}|${paymentId}`), signature);
+/** Razorpay's own record: a good payment exists and belongs to this order. Unknown ids are a plain no; an outage throws. */
+export async function paidOrderMatches(orderId: string, paymentId: string): Promise<boolean> {
+  if (!/^order_\w+$/.test(orderId) || !/^pay_\w+$/.test(paymentId)) return false;
+  try {
+    const p = await getPayment(paymentId);
+    return p.order_id === orderId && (p.status === "authorized" || p.status === "captured");
+  } catch (e) {
+    if (/^Razorpay 4(00|04)/.test(String((e as Error).message))) return false;
+    throw e;
+  }
+}
 export const webhookSignatureOk = (raw: string, signature: string) =>
   !!keys.webhookSecret() && safeEqual(hmac(keys.webhookSecret(), raw), signature);

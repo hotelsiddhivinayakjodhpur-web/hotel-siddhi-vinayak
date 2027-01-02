@@ -1,6 +1,6 @@
 import { bookingMode } from "@/lib/booking/settings";
 import { json, limited } from "@/lib/booking/http";
-import { checkoutSignatureOk, getOrder } from "@/lib/booking/razorpay";
+import { checkoutSignatureOk, getOrder, paidOrderMatches } from "@/lib/booking/razorpay";
 import { isOurs, settle } from "@/lib/booking/settle";
 import { sign } from "@/lib/booking/token";
 
@@ -21,7 +21,14 @@ export async function POST(req: Request) {
   }
 
   const paymentId = String(b.paymentId ?? "");
-  if (!checkoutSignatureOk(orderId, paymentId, String(b.signature ?? ""))) return json({ error: "invalid" }, 400);
+  // With two active API secrets, Razorpay may sign with the one this site does not hold.
+  // Then ask Razorpay itself whether this payment paid this order.
+  if (!checkoutSignatureOk(orderId, paymentId, String(b.signature ?? ""))) {
+    const paid = await paidOrderMatches(orderId, paymentId).catch(() => null);
+    if (paid === null) return json({ error: "retry" }, 503);
+    if (!paid) return json({ error: "invalid" }, 400);
+    console.warn(JSON.stringify({ scope: "booking", event: "signed_with_other_secret", orderId }));
+  }
   const token = sign("b", { o: orderId });
   try {
     return json({ state: await settle(orderId, paymentId), token });

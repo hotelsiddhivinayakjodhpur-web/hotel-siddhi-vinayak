@@ -163,6 +163,7 @@ export default function BookingFlow({ mode, today, start, maxRooms, checkInTime,
     for (let i = 0; i < 3; i++) {
       try {
         const res = await fetch("/api/booking/confirm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        if (res.status === 503) throw new Error("retry");
         const data = await res.json();
         if (data.token) { router.push(`/booking/confirmed?t=${encodeURIComponent(data.token)}`); return; }
         break;
