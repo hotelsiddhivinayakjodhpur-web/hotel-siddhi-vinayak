@@ -289,5 +289,5 @@ export async function cancelBooking(bookingId: string): Promise<boolean> {
 export async function keyCheck() {
   const { http, body, text } = await call(`https://api.stayflexi.com/core/apiv1/cmservice/hotels/?${new URLSearchParams({ pmsId: keys.pmsId() })}`);
   const hotels = list(body.allHotels);
-  return { accepted: !refused(http, body) && hotels.length > 0, hotelLinked: hotels.some((h) => String(h.hotelId) === STAYFLEXI_HOTEL_ID), http, reply: hotels.length ? "" : text.slice(0, 200) };
+  return { accepted: !refused(http, body), hotelLinked: hotels.some((h) => String(h.hotelId) === STAYFLEXI_HOTEL_ID), http, reply: hotels.length ? "" : text.slice(0, 200) };
 }
