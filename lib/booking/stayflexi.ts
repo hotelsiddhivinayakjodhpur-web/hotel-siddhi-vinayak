@@ -10,6 +10,9 @@ const PAYMENTS = "https://api.stayflexi.com/api/v2/payments/recordExternalPaymen
 type Json = Record<string, unknown>;
 const obj = (v: unknown): Json => (v && typeof v === "object" && !Array.isArray(v) ? (v as Json) : {});
 const list = (v: unknown): Json[] => (Array.isArray(v) ? v.map(obj) : []);
+/** Stayflexi can refuse with HTTP 200 and the real answer, such as "401", in `code`. */
+const refused = (http: number, body: Json) =>
+  http !== 200 || body.status === false || !!body.error || Number(body.code) >= 400;
 const num = (v: unknown) => (v === null || v === "" || v === undefined ? NaN : Number(v));
 
 /** Fetch errors can quote a bad header value, which would be the key. Log the type only. */
@@ -180,7 +183,9 @@ export async function holdRooms(stay: Stay, offer: Offer, guest: Guest): Promise
   const { http, body } = await call(`${BE}/perform-booking`, {
     method: "POST",
     body: JSON.stringify({
-      appliedPromocode: offer.promo,
+      // The amount is already discounted. Sending the code as well makes Stayflexi take the discount
+      // off a second time (seen on a real booking, 2 Jan 2027), so the code goes in the notes.
+      appliedPromocode: "",
       bookingFees: 0,
       bookingSource: "STAYFLEXI_OD",
       bookingStatus: "CONFIRMED",
@@ -198,7 +203,7 @@ export async function holdRooms(stay: Stay, offer: Offer, guest: Guest): Promise
       isInsured: false,
       paymentDetails: { payAtHotel: false, roomRate: amount, sellRate: amount },
       posOrderList: [],
-      promoAmount: offer.promo ? (offer.original - offer.price) / 100 : 0,
+      promoAmount: 0,
       promoInfo: {},
       refundableBookingFee: 0,
       requestToBook: false,
@@ -206,15 +211,15 @@ export async function holdRooms(stay: Stay, offer: Offer, guest: Guest): Promise
         bookingFee: 0, bookingFeeArray: [], bookingFeeName: "",
         comboCheckIn: offer.slot.checkInPretty, comboCheckOut: offer.slot.checkOutPretty,
         numAdults: stay.adults, numChildren: 0, numChildren1: 0,
-        promotionThere: !!offer.promo,
+        promotionThere: false,
         ratePlanId: offer.ratePlanId, roomTaxesMap: {},
         roomTypeId: offer.roomTypeId, roomTypeName: offer.slot.name,
       })),
-      specialRequests: guest.requests,
+      specialRequests: [guest.requests, offer.promo && `Website price, ${offer.promo} already applied.`].filter(Boolean).join(" "),
     }),
   });
   const id = body.bookingId ?? body.booking_id ?? obj(body.data).bookingId;
-  if (http !== 200 || body.status === false || typeof id !== "string" || !id) {
+  if (refused(http, body) || typeof id !== "string" || !id) {
     // Field names and Stayflexi's own message only, no guest details.
     throw new Error(`Stayflexi hold failed (${http}) ${String(body.message ?? "").slice(0, 120)} [${Object.keys(body).join(",")}]`);
   }
@@ -236,7 +241,7 @@ export async function recordPayment(p: { bookingId: string; paymentId: string; a
       }),
     });
     const code = obj(body.error).code;
-    if (http === 200 && !body.error && body.status !== false) return body.duplicate === true ? "duplicate" : "recorded";
+    if (!refused(http, body)) return body.duplicate === true ? "duplicate" : "recorded";
     // Only these two exact answers mean "no booking". A wrong URL can also be a 404.
     if (http === 404 && code === "BOOKING_NOT_FOUND") return "gone";
     if (http === 409 && code === "BOOKING_CANCELLED") return "cancelled";
@@ -249,12 +254,10 @@ export async function recordPayment(p: { bookingId: string; paymentId: string; a
 
 export type BookingState = "active" | "cancelled" | "missing" | "unknown";
 
-export const bookingRaw = (bookingId: string) => call(`${BE}/bookinginfo?${new URLSearchParams({ bookingId })}`);
-
 export async function bookingState(bookingId: string): Promise<BookingState> {
   try {
-    const { http, body } = await bookingRaw(bookingId);
-    if (http !== 200) return "unknown";
+    const { http, body } = await call(`${BE}/bookinginfo?${new URLSearchParams({ bookingId })}`);
+    if (http !== 200 || Number(body.code) >= 400) return "unknown";
     if (body.status === false) return "missing";
     const status = String(body.bookingStatus ?? obj(body.data).bookingStatus ?? "").toUpperCase();
     if (!status) return "unknown";
@@ -264,9 +267,27 @@ export async function bookingState(bookingId: string): Promise<BookingState> {
   }
 }
 
-/** Really cancels the booking (Stayflexi uses GET for this). Does not refund. */
+/**
+ * Really cancels the booking (Stayflexi uses GET for this). Does not refund.
+ * True only once Stayflexi itself shows the booking as gone, because money is returned after this.
+ */
 export async function cancelBooking(bookingId: string): Promise<boolean> {
   const { http, body, text } = await call(`${BE}/bookingcancellation?${new URLSearchParams({ bookingId })}`);
-  console.log(JSON.stringify({ scope: "booking", event: "cancel_reply", http, reply: text.slice(0, 400), bookingId }));
-  return http === 200 && body.status !== false && !body.error;
+  if (refused(http, body)) {
+    console.error(JSON.stringify({ scope: "booking", event: "cancel_refused", http, reply: text.slice(0, 400), bookingId }));
+    return false;
+  }
+  for (let i = 0; i < 4; i++) {
+    const state = await bookingState(bookingId);
+    if (state === "cancelled" || state === "missing") return true;
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+  return false;
+}
+
+/** Read-only: does Stayflexi accept this key and PMS ID together, and is the hotel linked to them? */
+export async function keyCheck() {
+  const { http, body, text } = await call(`https://api.stayflexi.com/core/apiv1/cmservice/hotels/?${new URLSearchParams({ pmsId: keys.pmsId() })}`);
+  const hotels = list(body.allHotels);
+  return { accepted: !refused(http, body) && hotels.length > 0, hotelLinked: hotels.some((h) => String(h.hotelId) === STAYFLEXI_HOTEL_ID), http, reply: hotels.length ? "" : text.slice(0, 200) };
 }

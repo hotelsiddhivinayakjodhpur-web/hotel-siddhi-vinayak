@@ -1,6 +1,6 @@
 import { bookingMode, keys, problems, razorpayActive } from "@/lib/booking/settings";
 import { json } from "@/lib/booking/http";
-import { safeError, searchRaw } from "@/lib/booking/stayflexi";
+import { keyCheck, safeError, searchRaw } from "@/lib/booking/stayflexi";
 import { createOrder, listOrders, SRC } from "@/lib/booking/razorpay";
 import { addDays, todayIST } from "@/lib/booking/rules";
 import { DIRECT_OFFER } from "@/lib/config";
@@ -65,5 +65,6 @@ export async function GET(req: Request) {
     return { http: r.http, message: r.body.message, rooms };
   };
   const [oneNight, twoNights, withCode] = await Promise.all([look(1), look(2), look(1, DIRECT_OFFER.code)]);
-  return json({ ...info, checkin, oneNight, twoNights, withCode });
+  const stayflexiKey = await keyCheck().catch((e) => ({ error: safeError(e) }));
+  return json({ ...info, stayflexiKey, checkin, oneNight, twoNights, withCode });
 }
