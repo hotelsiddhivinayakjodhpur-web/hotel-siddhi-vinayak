@@ -266,6 +266,7 @@ export async function bookingState(bookingId: string): Promise<BookingState> {
 
 /** Really cancels the booking (Stayflexi uses GET for this). Does not refund. */
 export async function cancelBooking(bookingId: string): Promise<boolean> {
-  const { http, body } = await call(`${BE}/bookingcancellation?${new URLSearchParams({ bookingId })}`);
+  const { http, body, text } = await call(`${BE}/bookingcancellation?${new URLSearchParams({ bookingId })}`);
+  console.log(JSON.stringify({ scope: "booking", event: "cancel_reply", http, reply: text.slice(0, 400), bookingId }));
   return http === 200 && body.status !== false && !body.error;
 }
