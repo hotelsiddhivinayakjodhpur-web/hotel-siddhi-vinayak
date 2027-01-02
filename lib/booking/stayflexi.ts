@@ -287,7 +287,17 @@ export async function cancelBooking(bookingId: string): Promise<boolean> {
 
 /** Read-only: does Stayflexi accept this key and PMS ID together, and is the hotel linked to them? */
 export async function keyCheck() {
-  const { http, body, text } = await call(`https://api.stayflexi.com/core/apiv1/cmservice/hotels/?${new URLSearchParams({ pmsId: keys.pmsId() })}`);
-  const hotels = list(body.allHotels);
-  return { accepted: !refused(http, body), hotelLinked: hotels.some((h) => String(h.hotelId) === STAYFLEXI_HOTEL_ID), http, reply: hotels.length ? "" : text.slice(0, 200) };
+  const cm = "https://api.stayflexi.com/core/apiv1/cmservice";
+  const [all, one] = await Promise.all([
+    call(`${cm}/hotels/?${new URLSearchParams({ pmsId: keys.pmsId() })}`),
+    call(`${cm}/gethoteldetail/?${new URLSearchParams({ pmsId: keys.pmsId(), hotelId: STAYFLEXI_HOTEL_ID })}`),
+  ]);
+  const hotels = list(all.body.allHotels);
+  return {
+    pmsId: keys.pmsId(),
+    accepted: !refused(all.http, all.body),
+    hotelLinked: hotels.some((h) => String(h.hotelId) === STAYFLEXI_HOTEL_ID),
+    hotelReadable: !refused(one.http, one.body) && list(one.body.roomTypeList).length > 0,
+    replies: [all, one].map((r) => `${r.http} ${r.text.slice(0, 200)}`),
+  };
 }
