@@ -49,7 +49,8 @@ export type Offer = {
 export type Blocked = { roomTypeId: string; roomName: string; available: number; reason: "sold_out" | "too_few" | "too_small"; sleeps: number };
 export type Search = { offers: Offer[]; blocked: Blocked[]; sample: boolean };
 
-const PLANS = ["EP", "CP", "MAP", "AP"];
+/** The hotel may add words after the plan, as in "CP  ( FIX BREAKFAST )". Only the first word counts. */
+const planOf = (name: unknown) => /^\s*(EP|CP|MAP|AP)\b/i.exec(String(name ?? ""))?.[1].toUpperCase();
 const KINDS = ["family", "triple", "super", "deluxe"];
 const kindOf = (name: string) => KINDS.find((k) => name.toLowerCase().includes(k));
 const siteName = (name: string) => siteRooms.find((r) => kindOf(r.name) === kindOf(name))?.name ?? name.trim();
@@ -79,9 +80,9 @@ export function parseSearch(body: Json, stay: Stay, promo: string): Omit<Search,
     if (available < stay.rooms) { block("too_few"); continue; }
     const before = offers.length;
     for (const r of list(combo.rates)) {
-      const planName = String(r.ratePlanName ?? "").trim().toUpperCase();
+      const planName = planOf(r.ratePlanName);
       // Other plans carry their own cancellation terms, which differ from the website's.
-      if (!PLANS.includes(planName) || r.otaOnly === "ON") continue;
+      if (!planName || r.otaOnly === "ON") continue;
       const k = String(stay.adults);
       const normal = num(obj(r.priceMap)[k]);
       const discounted = num(obj(r.promoPriceMap)[k]);
@@ -101,7 +102,11 @@ export function parseSearch(body: Json, stay: Stay, promo: string): Omit<Search,
         },
       });
     }
-    if (offers.length === before) block("sold_out"); // rooms exist but nothing is on sale
+    if (offers.length === before) {
+      // Rooms exist but no plan can be sold. Log it, because a renamed plan would look the same.
+      console.error(JSON.stringify({ scope: "booking", event: "no_sellable_plan", room: roomName }));
+      block("sold_out");
+    }
   }
   // Stayflexi leaves a room type out of its reply once it is sold out or closed for the dates.
   const seen = new Set([...offers, ...blocked].map((r) => r.roomName));
