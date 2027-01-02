@@ -28,12 +28,12 @@ export default function RefundPolicyPage() {
         ] },
         { title: "Good to know", items: [
           "Your check-in date decides which rule applies, also for stays that run into another month. Time is counted back from 11:00 AM on the check-in date.",
-          "If you book after the free cancellation period has passed, the advance is not refundable from the start. We show this before you pay.",
+          "If you book after the free cancellation period has passed, the advance is not refundable from the start.",
           "If you paid the full amount and cancel late, only the advance share is kept. The rest is refunded.",
           "If we cannot confirm or honour your booking, everything you paid is refunded.",
         ] },
         { title: "How to cancel", items: [
-          "Use the cancellation link in your booking confirmation, or contact us by phone, WhatsApp or email with your booking number.",
+          "Contact us by phone, WhatsApp or email with your booking number. If your booking confirmation has a cancellation link, you can use that too.",
           "The time we receive your request decides which rule applies.",
         ] },
         { title: "When the money arrives", items: [
