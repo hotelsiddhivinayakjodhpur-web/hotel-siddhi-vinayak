@@ -214,7 +214,10 @@ export async function holdRooms(stay: Stay, offer: Offer, guest: Guest): Promise
     }),
   });
   const id = body.bookingId ?? body.booking_id ?? obj(body.data).bookingId;
-  if (http !== 200 || body.status === false || typeof id !== "string" || !id) throw new Error(`Stayflexi hold failed (${http})`);
+  if (http !== 200 || body.status === false || typeof id !== "string" || !id) {
+    // Field names and Stayflexi's own message only, no guest details.
+    throw new Error(`Stayflexi hold failed (${http}) ${String(body.message ?? "").slice(0, 120)} [${Object.keys(body).join(",")}]`);
+  }
   return id;
 }
 
@@ -246,9 +249,11 @@ export async function recordPayment(p: { bookingId: string; paymentId: string; a
 
 export type BookingState = "active" | "cancelled" | "missing" | "unknown";
 
+export const bookingRaw = (bookingId: string) => call(`${BE}/bookinginfo?${new URLSearchParams({ bookingId })}`);
+
 export async function bookingState(bookingId: string): Promise<BookingState> {
   try {
-    const { http, body } = await call(`${BE}/bookinginfo?${new URLSearchParams({ bookingId })}`);
+    const { http, body } = await bookingRaw(bookingId);
     if (http !== 200) return "unknown";
     if (body.status === false) return "missing";
     const status = String(body.bookingStatus ?? obj(body.data).bookingStatus ?? "").toUpperCase();
